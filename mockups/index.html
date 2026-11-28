@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simon Kyburz</title>
+<style>body{margin:0;background:#181926;color:#cad3f5;font:16px/1.6 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#8aadf4}</style>
+</head>
+<body>
+<!-- Entry: first visit gets a random skin, later visits get the remembered one. -->
+<p>Loading… <a href="nvim-solar/index.html">Neovim</a> · <a href="comic-solar/index.html">Comic</a> · <a href="3d-solar/index.html">3D</a></p>
+<script>
+{
+  const SKINS = { nvim: 'nvim-solar', comic: 'comic-solar', '3d': '3d-solar' };
+  let k = null;
+  try { k = localStorage.getItem('homepage-skin'); } catch (e) {}
+  if (!SKINS[k]) { const keys = Object.keys(SKINS); k = keys[Math.floor(Math.random() * keys.length)]; try { localStorage.setItem('homepage-skin', k); } catch (e) {} }
+  location.replace(SKINS[k] + '/index.html');
+}
+</script>
+</body>
+</html>

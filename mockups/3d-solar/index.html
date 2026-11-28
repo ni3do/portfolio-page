@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="3d">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simon Kyburz — 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, cinematic, a planetarium at night
+   IDEA: a real solar system you can fly through; Simon is the sun, every planet a project
+   PICTURE: the live 3D system, full screen
+   COLOUR and TYPE: deep space ground, warm sun, each planet in its project colour; Instrument Serif + Inter
+   LAYOUT: scene fills the window; intro + index left, project card follows the planet */
+:root{color-scheme:dark;--bg:#05060d;--ink:#e9edf7;--mute:#9aa3bd;--line:rgba(160,180,255,.16);--panel:rgba(8,10,22,.74);--sun:#ffcf6e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}#stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#tags{position:fixed;inset:0;pointer-events:none}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font:500 14px/1.2 Inter,sans-serif;cursor:pointer;padding:8px;min-height:44px;white-space:nowrap;transition:opacity .25s}
+.tag i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 12px currentColor;background:currentColor}
+.tag span{background:rgba(6,8,18,.66);padding:4px 9px;border-radius:6px;border:1px solid var(--line);color:var(--ink)}
+.tag.on span{border-color:currentColor}.tag:focus-visible{outline:2px solid var(--sun);border-radius:8px}
+.panel{position:fixed;background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px}
+#guide{left:20px;top:20px;width:320px;max-height:calc(100% - 40px);overflow:auto;padding:22px;transition:opacity .35s}
+#guide h1{font:400 44px/1 'Instrument Serif',serif;margin:0 0 10px}
+#guide p{margin:0 0 12px;color:#cdd3e6;font-size:16px}
+#guide .now{font-size:14px;color:var(--sun);margin-bottom:6px}
+#guide h2{font:600 13px/1 Inter,sans-serif;color:var(--mute);margin:18px 0 6px}
+#guide ul{list-style:none;margin:0;padding:0}
+#guide li button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:15px}
+#guide li button:hover{background:rgba(255,207,110,.1)}#guide li button:focus-visible{outline:2px solid var(--sun)}
+#guide li b{width:10px;height:10px;border-radius:50%;flex:none}
+#guide li small{color:var(--mute);margin-left:auto;font-size:13px}
+#guide .links{display:flex;gap:16px;font-size:14px;margin-top:14px}#guide a{color:var(--sun)}
+#card{left:0;top:0;width:420px;padding:20px 22px;transition:opacity .3s}
+#card.hide,#guide.hide,#tour.hide{opacity:0;pointer-events:none}
+#card .k{font-size:14px;font-weight:500}
+#card h3{font:400 36px/1.05 'Instrument Serif',serif;margin:4px 0 6px}
+#card .ln{font-weight:600;margin:0 0 6px}#card p{margin:0;color:#cdd3e6}
+#card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}#card .tags span{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+#card .meta{color:var(--mute);font-size:14px;margin-top:10px}
+#card .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,207,110,.08);color:var(--ink);font:500 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:rgba(255,207,110,.18)}.btn:focus-visible{outline:2px solid var(--sun)}
+.btn.primary{background:var(--sun);color:#1a1206;border-color:transparent}
+.btn.sq{width:44px;padding:0}
+.count{color:var(--mute);font-size:14px;min-width:44px;text-align:center}
+#tour{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);transition:opacity .3s}
+#load{position:fixed;inset:0;display:grid;place-items:center;font:400 28px 'Instrument Serif',serif;color:var(--mute);pointer-events:none;transition:opacity .6s}
+@media(max-width:800px){#guide{width:auto;right:20px;max-height:46%}#guide .lists{display:none}#card{left:16px!important;right:16px;top:auto!important;bottom:76px;width:auto;transform:none!important}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="tags"></div>
+<div id="load">Lighting the sun…</div>
+<aside id="guide" class="panel" aria-label="About">
+  <h1 id="gname"></h1>
+  <p id="gabout"></p>
+  <div class="now" id="gnow"></div>
+  <p style="color:var(--mute);font-size:14px">Every planet is a project. The closer it orbits, the more recently I worked on it.</p>
+  <div class="lists" id="glists"></div>
+  <div class="links"><a href="https://blog.kyburz.dev">Blog ↗</a><a href="https://github.com/ni3do">GitHub ↗</a></div>
+</aside>
+<section id="card" class="panel hide" aria-live="polite">
+  <div class="k" id="ck"></div><h3 id="ct"></h3><p class="ln" id="cl"></p><p id="cx"></p>
+  <div class="tags" id="cg"></div><div class="meta" id="cm"></div>
+  <div class="row"><button class="btn sq" id="cprev" type="button" aria-label="Previous project">←</button><span class="count" id="cn"></span><button class="btn sq" id="cnext" type="button" aria-label="Next project">→</button>
+  <a class="btn primary" id="co" href="#" target="_blank" rel="noopener">Open ↗</a><button class="btn" id="cb" type="button">Overview</button></div>
+</section>
+<div id="tour"><button class="btn primary" id="play" type="button">Take the tour</button></div>
+<script src="../shared/projects.js"></script>
+<script src="t3.js"></script>
+<script>
+{
+const { THREE, OrbitControls, EffectComposer, RenderPass, UnrealBloomPass, OutputPass } = window.T3;
+const $ = (id) => document.getElementById(id);
+const ORBIT_R = [10, 15, 20.5, 26, 32];
+// ---------- intro + index
+$('gname').textContent = SITE.name; $('gabout').textContent = SITE.about;
+$('gnow').textContent = 'Now: ' + PROJECTS.filter((p) => daysAgo(p.last) <= 7).map((p) => p.name).join(', ');
+const regions = {}; PROJECTS.forEach((p) => (regions[p.region] = regions[p.region] || []).push(p));
+Object.entries(regions).forEach(([name, list]) => { const h = document.createElement('h2'); h.textContent = name; const ul = document.createElement('ul');
+  list.forEach((p) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; const dot = document.createElement('b'); dot.style.background = p.color;
+    const t = document.createElement('span'); t.textContent = p.name; const sm = document.createElement('small'); sm.textContent = agoText(p.last); b.append(dot, t, sm); b.addEventListener('click', () => select(p.id)); li.appendChild(b); ul.appendChild(li); });
+  $('glists').append(h, ul); });
+// ---------- renderer
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x05060d);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 2000); const HOME = new THREE.Vector3(18, 34, 52); camera.position.copy(HOME);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.dampingFactor = .06; controls.minDistance = 6; controls.maxDistance = 140; controls.target.set(4, 0, 0);
+scene.add(new THREE.HemisphereLight(0xa8b8ff, 0x2a1838, .55)); scene.add(new THREE.AmbientLight(0x6a70a0, .3));
+const sunLight = new THREE.PointLight(0xffe2b0, 120, 0, 1); scene.add(sunLight);
+// ---------- textures
+const glow = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.22, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+function rng(seed) { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+function noise2(seed, gw, gh) { const r = rng(seed), g = []; for (let i = 0; i < gw * gh; i++) g.push(r());
+  return (u, v) => { const x = u * gw, y = v * (gh - 1), x0 = Math.floor(x) % gw, y0 = Math.floor(y), fx = x - Math.floor(x), fy = y - y0, x1 = (x0 + 1) % gw, y1 = Math.min(gh - 1, y0 + 1);
+    const s = (t) => t * t * (3 - 2 * t), a = g[y0 * gw + x0], b = g[y0 * gw + x1], c = g[y1 * gw + x0], d = g[y1 * gw + x1]; return a + (b - a) * s(fx) + (c - a) * s(fy) + (a - b - c + d) * s(fx) * s(fy); }; }
+function fbm(seed) { const n = [noise2(seed, 8, 5), noise2(seed + 1, 16, 9), noise2(seed + 2, 32, 17), noise2(seed + 3, 64, 33)]; return (u, v) => n[0](u, v) * .5 + n[1](u, v) * .25 + n[2](u, v) * .15 + n[3](u, v) * .1; }
+const hex = (h) => new THREE.Color(h);
+function makeTex(p, seed) {
+  const W = 512, H = 256, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const e = document.createElement('canvas'); e.width = W; e.height = H; const ex = e.getContext('2d'); ex.fillStyle = '#000'; ex.fillRect(0, 0, W, H);
+  const base = hex(p.color), dark = base.clone().multiplyScalar(.45), light = base.clone().lerp(new THREE.Color(1, 1, 1), .45);
+  const img = x.createImageData(W, H), f = fbm(seed), r = rng(seed + 9); let emit = false;
+  const put = (i, col) => { img.data[i] = col.r * 255; img.data[i + 1] = col.g * 255; img.data[i + 2] = col.b * 255; img.data[i + 3] = 255; };
+  const tmp = new THREE.Color();
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const u = i / W, v = j / H, n = f(u, v), k = (j * W + i) * 4;
+    if (p.look === 'bands' || p.look === 'pages') { const b = Math.sin((v + (n - .5) * .12) * (p.look === 'pages' ? 34 : 22)) * .5 + .5; tmp.copy(dark).lerp(p.look === 'pages' ? light : base, b).lerp(light, Math.max(0, n - .6)); }
+    else if (p.look === 'continents') { tmp.copy(n > .52 ? (n > .62 ? dark : base) : hex('#1d3f6e')).lerp(new THREE.Color(1, 1, 1), Math.max(0, (Math.abs(v - .5) - .42) * 8)); }
+    else if (p.look === 'clouds') { tmp.copy(base).lerp(new THREE.Color(1, 1, 1), Math.max(0, (n - .55) * 3)); }
+    else if (p.look === 'alpine') { tmp.copy(hex('#5f7fb0')).lerp(new THREE.Color(1, 1, 1), Math.min(1, Math.max(0, (n - .42) * 4))); }
+    else if (p.look === 'ice') { tmp.copy(hex('#a9bccb')).lerp(hex('#e8f2f8'), n); }
+    else if (p.look === 'paper') { tmp.copy(hex('#f3e6c8')).lerp(hex('#d8c49a'), n * .6); if (j % 14 < 2 && (i + j * 7) % 90 < 70) tmp.lerp(hex('#8a7a5a'), .6); }
+    else { tmp.copy(base).lerp(dark, n); }
+    put(k, tmp);
+  }
+  x.putImageData(img, 0, 0);
+  if (p.look === 'plates') { x.strokeStyle = 'rgba(20,30,40,.55)'; x.lineWidth = 2; for (let i = 0; i < W; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); } for (let j = 0; j < H; j += 24) { x.beginPath(); x.moveTo(0, j); x.lineTo(W, j); x.stroke(); }
+    emit = true; for (let k = 0; k < 260; k++) { ex.fillStyle = r() < .7 ? '#7cff9a' : '#ffd84a'; ex.fillRect(Math.floor(r() * 16) * 32 + 8 + r() * 16, Math.floor(r() * 10) * 24 + 8 + r() * 8, 3, 3); } }
+  if (p.look === 'robots') { emit = true; for (let k = 0; k < 70; k++) { const cx = r() * W, cy = 40 + r() * (H - 80), s = 6 + r() * 8; x.fillStyle = '#e4dcff'; x.beginPath(); x.arc(cx, cy, s, Math.PI, 0); x.fill(); ex.fillStyle = '#ff7cb0'; ex.fillRect(cx - 1, cy - s - 5, 3, 3); ex.fillStyle = '#b388ff'; ex.fillRect(cx - 2, cy - 3, 4, 2); } }
+  if (p.look === 'candles') { for (let k = 0; k < 90; k++) { const cx = r() * W, cy = 30 + r() * (H - 60), h = 8 + r() * 22; x.fillStyle = r() < .6 ? '#4fc76b' : '#e8534a'; x.fillRect(cx, cy, 5, h); x.fillStyle = 'rgba(0,0,0,.5)'; x.fillRect(cx + 2, cy - 4, 1, h + 8); } }
+  if (p.look === 'pages') { emit = true; for (let j = 0; j < H; j += 12) { ex.fillStyle = 'rgba(160,210,255,.35)'; ex.fillRect(0, j, W, 1); } }
+  const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+  const em = emit ? new THREE.CanvasTexture(e) : null; if (em) em.colorSpace = THREE.SRGBColorSpace;
+  return { map, em };
+}
+// ---------- stars + nebula
+{ const n = 420, pos = new Float32Array(n * 3); const r = rng(5); for (let i = 0; i < n; i++) { const u = r() * 6.283, v = Math.acos(2 * r() - 1), R = 600; pos.set([Math.sin(v) * Math.cos(u) * R, Math.cos(v) * R, Math.sin(v) * Math.sin(u) * R], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 4.5, sizeAttenuation: false, map: glow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xdfe6ff })));
+  [[0x3b1d6e, -300, 80, -400, 520], [0x0f3a7a, 380, -60, -260, 460], [0x5a2a18, 120, 200, 420, 380]].forEach(([c, x, y, z, s]) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: c, transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending })); sp.position.set(x, y, z); sp.scale.setScalar(s); scene.add(sp); }); }
+// ---------- the sun (Simon)
+const NOISE = 'vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 m289(vec4 x){return x-floor(x*(1./289.))*289.;}vec4 perm(vec4 x){return m289(((x*34.)+1.)*x);}vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}float sn(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;i=m289(i);vec4 p=perm(perm(perm(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);vec4 nr=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=nr.x;p1*=nr.y;p2*=nr.z;p3*=nr.w;vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}';
+const sunMat = new THREE.ShaderMaterial({ uniforms: { t: { value: 0 } },
+  vertexShader: 'varying vec3 vP;varying vec3 vN;varying vec3 vV;void main(){vP=position;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
+  fragmentShader: 'uniform float t;varying vec3 vP;varying vec3 vN;varying vec3 vV;' + NOISE + 'void main(){vec3 p=normalize(vP);float n=0.,a=.5,f=2.;for(int i=0;i<5;i++){n+=a*sn(p*f+vec3(0.,0.,t*.05*f));a*=.5;f*=2.1;}float v=n*.55+.5;float mu=max(dot(vN,vV),0.);float limb=.4+.6*pow(mu,.5);vec3 c=mix(vec3(.85,.28,.04),vec3(1.,.66,.2),smoothstep(.25,.6,v));c=mix(c,vec3(1.,.93,.7),smoothstep(.62,.85,v));gl_FragColor=vec4(c*limb*1.5,1.);}' });
+const sun = new THREE.Mesh(new THREE.SphereGeometry(4, 64, 32), sunMat); scene.add(sun);
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: 0xffb547, transparent: true, opacity: .6, depthWrite: false, blending: THREE.AdditiveBlending })); halo.scale.setScalar(16); sun.add(halo);
+// ---------- planets
+const planets = {}; const byRing = {};
+PROJECTS.forEach((p) => (byRing[orbitOf(p.last)] = byRing[orbitOf(p.last)] || []).push(p));
+Object.entries(byRing).forEach(([ring, list]) => {
+  const R = ORBIT_R[ring];
+  const orbit = new THREE.Mesh(new THREE.RingGeometry(R - .03, R + .03, 192), new THREE.MeshBasicMaterial({ color: 0x8890c8, transparent: true, opacity: .22, side: THREE.DoubleSide, depthWrite: false })); orbit.rotation.x = -Math.PI / 2; scene.add(orbit);
+  list.forEach((p, i) => {
+    const radius = .55 + p.size * 1.35, { map, em } = makeTex(p, 11 + p.id.charCodeAt(0) * 7 + i);
+    const mat = new THREE.MeshStandardMaterial({ map, roughness: .85, metalness: p.look === 'plates' ? .35 : .05, emissiveMap: em, emissive: em ? new THREE.Color(1, 1, 1) : new THREE.Color(0, 0, 0), emissiveIntensity: em ? 1.1 : 0 });
+    const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.SphereGeometry(radius, 48, 24), mat); m.rotation.z = .25; g.add(m); scene.add(g);
+    const atm = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: p.color, transparent: true, opacity: .18, depthWrite: false, blending: THREE.AdditiveBlending })); atm.scale.setScalar(radius * 3.2); g.add(atm);
+    if (p.id === 'sb') { const rg = new THREE.Mesh(new THREE.RingGeometry(radius * 1.45, radius * 2.1, 96), new THREE.MeshStandardMaterial({ color: 0xd9a35f, side: THREE.DoubleSide, transparent: true, opacity: .8, roughness: .9 })); rg.rotation.x = -1.2; g.add(rg); }
+    const moons = [];
+    if (p.id === 'ap') for (let k = 0; k < 4; k++) { const mo = new THREE.Mesh(new THREE.SphereGeometry(.18, 16, 8), new THREE.MeshStandardMaterial({ color: 0xd8ecff, roughness: .8 })); g.add(mo); moons.push({ mo, r: radius + .7 + k * .35, a: k * 1.6, s: .9 - k * .12 }); }
+    if (p.id === 'gb') for (let k = 0; k < 6; k++) { const d = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: 0xb388ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); d.scale.setScalar(.5); g.add(d); moons.push({ mo: d, r: radius + .6 + (k % 3) * .3, a: k, s: 1.6, tilt: k * .5 }); }
+    const ang0 = (i / list.length) * Math.PI * 2 + ring * .9;
+    planets[p.id] = { p, g, m, radius, R, a: ang0, speed: .05 / Math.sqrt(R / 10), moons };
+  });
+});
+// ---------- labels
+const tagEls = {}, tagsEl = $('tags');
+PROJECTS.forEach((p) => { const b = document.createElement('button'); b.className = 'tag'; b.type = 'button'; b.style.color = p.color; const i = document.createElement('i'); const s = document.createElement('span'); s.textContent = p.name; b.append(i, s);
+  b.setAttribute('aria-label', p.name + ': ' + p.line); b.addEventListener('click', () => select(p.id)); tagsEl.appendChild(b); tagEls[p.id] = b; });
+const sunTag = document.createElement('button'); sunTag.className = 'tag'; sunTag.type = 'button'; sunTag.style.color = '#ffcf6e'; { const i = document.createElement('i'), s = document.createElement('span'); s.textContent = 'Simon'; sunTag.append(i, s); } sunTag.addEventListener('click', () => reset()); tagsEl.appendChild(sunTag);
+// ---------- focus + tour
+const ORDER = PROJECTS.slice().sort((a, b) => daysAgo(a.last) - daysAgo(b.last)).map((p) => p.id);
+let current = null, flyT = 1; const fromPos = new THREE.Vector3(), fromTgt = new THREE.Vector3(), offset = new THREE.Vector3();
+const rimMat = new THREE.ShaderMaterial({ uniforms: { c: { value: new THREE.Color() }, a: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: 'varying vec3 vN;varying vec3 vV;void main(){vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
+  fragmentShader: 'uniform vec3 c;uniform float a;varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.-max(dot(vN,vV),0.),2.4);gl_FragColor=vec4(c*f*a*2.,f*a);}' });
+const rim = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), rimMat); rim.visible = false; scene.add(rim); let focusAmt = 0;
+function select(id) {
+  const P = planets[id]; if (!P) return; current = id; const p = P.p;
+  $('ck').textContent = p.region; $('ck').style.color = p.color; $('ct').textContent = p.name; $('cl').textContent = p.line; $('cx').textContent = p.desc;
+  $('cg').replaceChildren(...p.tags.map((t) => { const s = document.createElement('span'); s.textContent = t; return s; }));
+  $('cm').textContent = 'Last push ' + agoText(p.last); $('co').href = p.href; $('cn').textContent = (ORDER.indexOf(id) + 1) + ' / ' + ORDER.length;
+  $('card').classList.remove('hide'); $('guide').classList.add('hide'); $('tour').classList.add('hide');
+  Object.entries(tagEls).forEach(([k, el]) => el.classList.toggle('on', k === id));
+  rimMat.uniforms.c.value.set(p.color); rim.visible = true; focusAmt = 0;
+  const dist = 13 + P.radius * 6.5; const dir = camera.position.clone().sub(controls.target).normalize(); dir.y = Math.max(dir.y, .35); dir.normalize();
+  offset.copy(dir).multiplyScalar(dist); fromPos.copy(camera.position); fromTgt.copy(controls.target); flyT = 0;
+}
+function reset() { current = null; rim.visible = false; $('card').classList.add('hide'); $('guide').classList.remove('hide'); $('tour').classList.remove('hide');
+  Object.values(tagEls).forEach((el) => el.classList.remove('on')); fromPos.copy(camera.position); fromTgt.copy(controls.target); flyT = 0; }
+const step = (n) => { const i = current ? ORDER.indexOf(current) : -1; select(ORDER[(i + n + ORDER.length) % ORDER.length]); };
+$('cnext').addEventListener('click', () => step(1)); $('cprev').addEventListener('click', () => step(-1)); $('cb').addEventListener('click', reset); $('play').addEventListener('click', () => select(ORDER[0]));
+addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'Escape') reset(); });
+controls.addEventListener('start', () => { flyT = 1; });
+// click planets directly
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; const r = renderer.domElement.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(Object.values(planets).map((P) => P.m), false)[0]; if (hit) { const id = Object.keys(planets).find((k) => planets[k].m === hit.object); select(id); } });
+// ---------- post + loop
+const composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .7, .5, .78); composer.addPass(bloom); composer.addPass(new OutputPass());
+const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h); composer.setSize(w, h); bloom.setSize(w / 2, h / 2); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+new ResizeObserver(resize).observe(stage); resize();
+let visible = true; document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const tmp = new THREE.Vector3(), card = $('card'); let last = 0, prev = 0, lastP = null;
+function place(el, wp, w, h) { tmp.copy(wp).project(camera); if (tmp.z > 1) { el.style.opacity = 0; el.style.pointerEvents = 'none'; return null; } el.style.pointerEvents = ''; const x = (tmp.x * .5 + .5) * w, y = (-tmp.y * .5 + .5) * h; el.style.transform = 'translate(' + (x - 14) + 'px,' + (y - 22) + 'px)'; return [x, y]; }
+function frame(now) {
+  requestAnimationFrame(frame); if (!visible || now - last < 16) return; const dt = Math.min(.05, (now - (prev || now)) / 1000); prev = now; last = now; const t = now / 1000;
+  sunMat.uniforms.t.value = t; halo.material.opacity = .55 + Math.sin(t * 1.2) * .06; sun.rotation.y += dt * .03;
+  Object.values(planets).forEach((P) => { const focus = P.p.id === current; P.a += dt * P.speed * (current ? .25 : 1); P.g.position.set(Math.cos(P.a) * P.R, 0, Math.sin(P.a) * P.R); P.m.rotation.y += dt * (focus ? .6 : .15);
+    P.moons.forEach((M) => { M.a += dt * M.s * (focus ? 2.2 : 1); M.mo.position.set(Math.cos(M.a) * M.r, Math.sin(M.a * 1.3 + (M.tilt || 0)) * .5, Math.sin(M.a) * M.r); }); });
+  if (current) { const P = planets[current]; focusAmt = Math.min(1, focusAmt + dt * 1.5); rim.position.copy(P.g.position); rim.scale.setScalar(P.radius * 1.08); rimMat.uniforms.a.value = focusAmt * (.75 + Math.sin(t * 3) * .25);
+    const tgt = P.g.position.clone().add(new THREE.Vector3(0, -P.radius * .9, 0)), want = P.g.position.clone().add(offset);
+    if (flyT < 1) { flyT = Math.min(1, flyT + dt / 1.8); const e = ease(flyT); controls.target.lerpVectors(fromTgt, tgt, e); camera.position.lerpVectors(fromPos, want, e); }
+    else { controls.target.lerp(tgt, .08); camera.position.add(P.g.position.clone().sub(lastP || P.g.position)); }
+    lastP = P.g.position.clone(); }
+  else if (flyT < 1) { flyT = Math.min(1, flyT + dt / 1.8); const e = ease(flyT); controls.target.lerpVectors(fromTgt, new THREE.Vector3(4, 0, 0), e); camera.position.lerpVectors(fromPos, HOME, e); lastP = null; }
+  controls.update();
+  const w = stage.clientWidth, h = stage.clientHeight;
+  Object.values(planets).forEach((P) => { const el = tagEls[P.p.id]; tmp.copy(P.g.position); tmp.y += P.radius + .4; const xy = place(el, tmp, w, h); if (xy) el.style.opacity = current && current !== P.p.id ? .3 : 1; });
+  place(sunTag, new THREE.Vector3(0, 5, 0), w, h); sunTag.style.opacity = current ? .3 : 1;
+  if (current && innerWidth > 800) { const P = planets[current]; const c = P.g.position.clone().project(camera), edge = P.g.position.clone().addScaledVector(camera.up, P.radius).project(camera);
+    const cx = (c.x * .5 + .5) * w, cy = (-c.y * .5 + .5) * h, sr = Math.abs((edge.y - c.y) * .5 * h), cw = card.offsetWidth, ch = card.offsetHeight;
+    let x = cx - cw / 2, y = cy + sr + 24; if (y + ch > h - 16) { x = cx + sr + 28; y = cy - ch / 2; if (x + cw > w - 16) x = cx - sr - 28 - cw; }
+    x = Math.max(16, Math.min(w - cw - 16, x)); y = Math.max(16, Math.min(h - ch - 16, y)); card.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; }
+  composer.render();
+}
+requestAnimationFrame(frame); $('load').style.opacity = 0;
+}
+</script>
+<script src="../shared/switcher.js"></script>
+</body>
+</html>
