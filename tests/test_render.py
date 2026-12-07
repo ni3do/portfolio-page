@@ -75,6 +75,7 @@ class Render(unittest.TestCase):
 
     def test_homelab_uses_plex_hours_for_its_charts(self):
         stats = copy.deepcopy(STATS)
+        stats["weeks"] = ["2026-11-15", "2026-11-22", "2026-11-29", "2026-12-06"]
         stats["projects"]["homelab"]["plex_hours_weekly"] = [5.0, 0.0, 9.5, None]
         out = page(stats)
         featured = out.split('id="homelab"', 1)[1].split("</article>", 1)[0]
@@ -82,6 +83,11 @@ class Render(unittest.TestCase):
         self.assertIn("Plex watch hours per completed week", featured)
         self.assertIn("Plex watch hours per completed week", overview)
         self.assertNotIn("Commits per week", featured + overview)
+        self.assertIn('<text class="chart-label" x="8" y="101">15 Nov</text>', featured)
+        self.assertIn(">9.5 h</text>", featured)
+        self.assertIn("<title>Week ending 22 Nov · 0 h</title>", featured)
+        self.assertIn("<title>Week ending 29 Nov · 9.5 h</title>", overview)
+        self.assertNotIn("Week ending 6 Dec", featured + overview)
 
     def test_text_is_escaped(self):
         meta = copy.deepcopy(META)
@@ -92,6 +98,7 @@ class Render(unittest.TestCase):
     def test_spark_gaps(self):
         svg = render.spark_svg([None, None, 1, 2, None, 3, 4], "#fff", "t")
         self.assertEqual(svg.count("M"), 3)  # two runs plus the area path
+        self.assertEqual(svg.count('class="chart-hit"'), 4)
 
     def test_training_has_no_dates_or_places(self):
         out = page()
