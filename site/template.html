@@ -186,53 +186,15 @@
       margin-bottom: 24px;
     }
 
-    .pet-widget {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .pet-btn {
-      appearance: none;
-      background: var(--bg);
-      border: 1px solid transparent;
-      border-radius: 22px;
-      padding: 4px;
-      width: 328px;
-      height: 328px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 180ms ease, border-color 180ms ease;
-      flex-shrink: 0;
-    }
-
-    .pet-btn:hover {
-      border-color: var(--rule-col);
-      transform: translateY(-2px);
-    }
-
-    .pet-btn:active {
-      transform: scale(0.98);
-    }
-
-    .pet-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
     .pet-img {
       width: 320px;
       height: 320px;
       object-fit: contain;
-      border-radius: 18px;
       display: block;
-      transition: transform 220ms ease;
+      flex-shrink: 0;
     }
 
-    .pet-img.is-energetic {
+    body[data-mood="energetic"] .pet-img {
       animation: petBounce 0.9s ease-in-out infinite;
     }
 
@@ -253,78 +215,11 @@
       letter-spacing: -0.4px;
     }
 
-    .pet-speech-wrap {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
     .pet-speech {
-      position: relative;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 9px 14px;
+      margin: 0;
       font-size: 15px;
       line-height: 22px;
       color: var(--ink);
-    }
-
-    .pet-speech::before {
-      content: '';
-      position: absolute;
-      left: -5px;
-      top: 50%;
-      width: 8px;
-      height: 8px;
-      background: var(--card-bg);
-      border-left: 1px solid var(--card-border);
-      border-bottom: 1px solid var(--card-border);
-      transform: translateY(-50%) rotate(45deg);
-    }
-
-    .pet-states {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding-left: 2px;
-    }
-
-    .pet-state-dot {
-      appearance: none;
-      background: transparent;
-      border: 1px solid var(--rule-col);
-      border-radius: 999px;
-      width: 10px;
-      height: 10px;
-      padding: 0;
-      cursor: pointer;
-      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
-    }
-
-    .pet-state-dot:hover {
-      border-color: var(--ink);
-    }
-
-    .pet-state-dot[aria-pressed="true"] {
-      background: var(--accent);
-      border-color: var(--accent);
-      transform: scale(1.15);
-    }
-
-    .pet-state-dot[data-state="worried"][aria-pressed="true"] {
-      background: var(--warning);
-      border-color: var(--warning);
-    }
-
-    .pet-state-hint {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      color: var(--muted-research);
-      margin-left: 2px;
     }
 
     @keyframes petBounce {
@@ -968,131 +863,11 @@
     }
 
     /* --- DIAGRAM 4: Second brain --- */
-    .diag-brain {
-      width: 100%;
-      height: 100%;
-      background: var(--diag-inner);
-      border: 1px solid var(--diag-line);
+    .brain-graph {
+      display: block;
+      width: min(100%, 380px);
+      height: auto;
       border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .brain-tabs {
-      height: 28px;
-      padding: 0 12px;
-      border-bottom: 1px solid var(--rule-footer);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--diag-fill);
-    }
-
-    .brain-brand {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .brain-nav {
-      display: flex;
-      gap: 10px;
-      font-size: 10px;
-      color: var(--diag-sub);
-    }
-
-    .brain-nav .active {
-      color: var(--accent);
-    }
-
-    .brain-search-wrap {
-      padding: 8px 12px;
-    }
-
-    .brain-search {
-      height: 24px;
-      background: var(--diag-field);
-      border-radius: 6px;
-      padding: 0 9px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 10px;
-      color: var(--diag-field-text);
-    }
-
-    .brain-search-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .brain-panes {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      padding: 0 12px 6px;
-      min-height: 0;
-    }
-
-    .brain-pane-left {
-      padding-right: 10px;
-      border-right: 1px dashed var(--rule-footer);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .brain-pane-right {
-      padding-left: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .brain-pane-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 10px;
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .brain-note-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 10px;
-      color: var(--muted-card);
-    }
-
-    .brain-sample-title {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink-strong);
-      margin-top: 2px;
-    }
-
-    .brain-sample-body {
-      font-size: 10px;
-      line-height: 14px;
-      color: var(--muted-card);
-    }
-
-    .brain-status {
-      border-top: 1px solid var(--rule-footer);
-      padding: 5px 12px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 9px;
-      color: var(--diag-sub);
-      background: var(--diag-fill);
     }
 
     /* --- DIAGRAM 5: Kymono --- */
@@ -1647,26 +1422,9 @@
         gap: 16px;
       }
 
-      .pet-widget {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-      }
-
-      .pet-btn {
-        width: 208px;
-        height: 208px;
-      }
-
       .pet-img {
         width: 200px;
         height: 200px;
-      }
-
-      .pet-speech::before {
-        left: 24px;
-        top: -5px;
-        transform: rotate(135deg);
       }
 
       .pet-speech {
@@ -1763,7 +1521,6 @@
       }
     }
   
-    .pet-img { -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 52%, transparent 71%); mask-image: radial-gradient(circle at 50% 48%, #000 52%, transparent 71%); }
     .status-badge[title] { cursor: help; }
 
     /* Real screenshots in card diagrams */
@@ -1916,30 +1673,16 @@
     <!-- 2. About -->
     <section class="about" aria-label="About Simon">
       <div class="about-greeting">
-        <div class="pet-widget">
-          <button type="button" class="pet-btn" id="petBtn" aria-label="Tap Simon's little pet to switch its mood" title="Tap to switch mood">
-            <img
-              class="pet-img"
-              id="petImg"
-              src="images/pet-normal.webp"
-              width="320"
-              height="320"
-              alt="Small rounded deep-indigo furry creature companion with big glossy dark purple eyes, rosy lilac cheeks, glowing lilac bulb antenna, friendly open smile and waving paw"
-            >
-          </button>
-          <div class="pet-right">
-            <p class="about-greeting-text">Hi, I'm Simon.</p>
-            <div class="pet-speech-wrap">
-              <div class="pet-speech" id="petSpeech" aria-live="polite">Everything nominal. All systems running.</div>
-              <div class="pet-states" role="group" aria-label="Pet mood states">
-                <button type="button" class="pet-state-dot" data-state="normal" aria-label="Normal state" aria-pressed="true"></button>
-                <button type="button" class="pet-state-dot" data-state="energetic" aria-label="Energetic state" aria-pressed="false"></button>
-                <button type="button" class="pet-state-dot" data-state="sleepy" aria-label="Sleepy state" aria-pressed="false"></button>
-                <button type="button" class="pet-state-dot" data-state="worried" aria-label="Worried state" aria-pressed="false"></button>
-                <span class="pet-state-hint" id="petStateLabel">normal</span>
-              </div>
-            </div>
-          </div>
+        <img
+          class="pet-img"
+          src="images/pet-<!--@mood-->normal<!--/@-->.webp"
+          width="320"
+          height="320"
+          alt="Simon’s mascot, feeling <!--@mood-->normal<!--/@-->"
+        >
+        <div class="pet-right">
+          <p class="about-greeting-text">Hi, I'm Simon.</p>
+          <p class="pet-speech"><!--@pet-speech-->Everything nominal. All systems running.<!--/@--></p>
         </div>
       </div>
 
@@ -2078,7 +1821,7 @@
               <span class="card-tag">K3S · ARGO CD</span>
             </div>
             <p class="card-desc">Single-node k3s cluster, deployed with Argo CD; Plex included.</p>
-            <div class="card-diagram" aria-label="Schematic of Homelab Jarvis self-hosted apps declared in Git">
+            <div class="card-diagram" aria-label="Homelab services and Plex watch hours">
               <div class="diag-homelab">
                 <div class="homelab-tile">
                   <div class="homelab-tile-head"><span class="homelab-dot"></span><span class="homelab-name">Plex</span></div>
@@ -2118,19 +1861,10 @@
                 </div>
                 <div class="homelab-tile homelab-wide">
                   <div>
-                    <div class="homelab-name">Commits per week</div>
-                    <div class="homelab-sub" style="padding-left:0;"><!--@commits-note homelab-->last 8 weeks · Plex hours soon<!--/@--></div>
+                    <div class="homelab-name">Plex watch hours</div>
+                    <div class="homelab-sub" style="padding-left:0;">Last 8 completed weeks</div>
                   </div>
-                  <!--@commit-bars homelab--><svg viewBox="0 0 112 24" width="112" height="24" fill="none" aria-hidden="true">
-                    <rect x="2" y="20" width="8" height="2" rx="1.5" fill="#9ECE6A"/>
-                    <rect x="16" y="18" width="8" height="4" rx="1.5" fill="#9ECE6A"/>
-                    <rect x="30" y="20" width="8" height="2" rx="1.5" fill="#9ECE6A"/>
-                    <rect x="44" y="19" width="8" height="3" rx="1.5" fill="#9ECE6A"/>
-                    <rect x="58" y="20" width="8" height="2" rx="1.5" fill="#9ECE6A"/>
-                    <rect x="72" y="17" width="8" height="5" rx="1.5" fill="#9ECE6A"/>
-                    <rect x="86" y="3" width="8" height="19" rx="1.5" fill="#9ECE6A"/>
-                    <rect x="100" y="8" width="8" height="14" rx="1.5" fill="#73DACA"/>
-                  </svg><!--/@-->
+                  <!--@plex-bars--><div class="homelab-sub">History unavailable</div><!--/@-->
                 </div>
               </div>
             </div>
@@ -2147,21 +1881,7 @@
                 <span class="metric-label">plex hours</span>
               </div><!--/@-->
             </div>
-            <!--@spark homelab--><div class="telemetry-spark" aria-label="Commits to the homelab per week, last 14 weeks" title="Commits to the homelab per week, last 14 weeks">
-              <svg viewBox="0 0 360 40" fill="none">
-                <defs>
-                  <linearGradient id="sparkGrad2" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#9ECE6A" stop-opacity="0.24"/>
-                    <stop offset="100%" stop-color="#9ECE6A" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <line x1="0" y1="12" x2="360" y2="12" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
-                <line x1="0" y1="32" x2="360" y2="32" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
-                <path d="M4 35 L31 30 L58 34 L85 35 L112 35 L139 35 L166 35 L192 34 L219 35 L246 34 L273 35 L300 33 L327 6 L354 20 L354 38 L4 38 Z" fill="url(#sparkGrad2)"/>
-                <path class="spark-path" d="M4 35 L31 30 L58 34 L85 35 L112 35 L139 35 L166 35 L192 34 L219 35 L246 34 L273 35 L300 33 L327 6 L354 20" stroke="#9ECE6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="354" cy="20" r="3" fill="#9ECE6A"/>
-              </svg>
-            </div><!--/@-->
+            <!--@spark homelab--><div class="telemetry-spark"><span class="telemetry-live">Plex history unavailable</span></div><!--/@-->
             <!--@meta homelab--><div class="telemetry-meta">
               <span class="telemetry-live"><span class="live-dot is-running" aria-hidden="true"></span> updated daily</span>
               <span class="status-badge badge-running" title="Running: in use, or changed within the last 90 days. Driven by use: the apps it runs. Live service checks come later." tabindex="0">RUNNING</span>
@@ -2257,64 +1977,9 @@
               <span class="card-tag">OBSIDIAN · LLM</span>
             </div>
             <p class="card-desc">An LLM-maintained wiki in Obsidian that agents ingest, query and lint.</p>
-            <div class="card-diagram" aria-label="Schematic of Second brain Obsidian wiki search and note panel">
-              <div class="diag-brain">
-                <div class="brain-tabs">
-                  <div class="brain-brand">
-                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-                      <defs>
-                        <linearGradient id="obsGrad" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0%" stop-color="#7AA2F7"/>
-                          <stop offset="100%" stop-color="#C77DFF"/>
-                        </linearGradient>
-                      </defs>
-                      <polygon points="8,1 14,5 12,14 4,14 2,5" fill="url(#obsGrad)" stroke="#F0F2FF" stroke-width="1"/>
-                    </svg>
-                    <span>Second brain</span>
-                  </div>
-                  <div class="brain-nav">
-                    <span class="active">Search</span>
-                    <span>Inbox</span>
-                    <span>Lint</span>
-                  </div>
-                </div>
-                <div class="brain-search-wrap">
-                  <div class="brain-search">
-                    <span class="brain-search-left">
-                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#ADBAFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="7"/>
-                        <line x1="20" y1="20" x2="16.5" y2="16.5"/>
-                      </svg>
-                      <span><!--@brain-search second-brain-->Search 389 wiki pages…<!--/@--></span>
-                    </span>
-                    <span>⌘K</span>
-                  </div>
-                </div>
-                <div class="brain-panes">
-                  <div class="brain-pane-left">
-                    <div class="brain-pane-head">
-                      <span>Recent pages</span>
-                    </div>
-                    <ul class="brain-note-list">
-                      <li>Misogi training plan</li>
-                      <li>Homelab network topology</li>
-                      <li>Obsidian vault maintenance</li>
-                      <li>Coffee brew log</li>
-                    </ul>
-                  </div>
-                  <div class="brain-pane-right">
-                    <div class="brain-pane-head">
-                      <span>Details</span>
-                    </div>
-                    <div class="brain-sample-title">Wiki page</div>
-                    <div class="brain-sample-body">Ingested, linked and linted automatically by agents.</div>
-                  </div>
-                </div>
-                <div class="brain-status">
-                  <span><!--@brain-line second-brain-->389 wiki pages · +72 in 30 days<!--/@--></span>
-                  <span>Index: healthy</span>
-                </div>
-              </div>
+            <div class="card-diagram">
+              <img class="brain-graph" src="images/second-brain-graph.webp" width="1020" height="630"
+                alt="Obsidian Graph View showing connections between the notes in my second brain" loading="lazy">
             </div>
           </div>
 
@@ -2444,75 +2109,6 @@
 
   <script>
     (function () {
-      // Illustrated companion pet (4 mood poses)
-      const petStates = [
-        {
-          id: 'normal',
-          label: 'normal',
-          line: 'Everything nominal. All systems running.',
-          src: 'images/pet-normal.webp',
-          alt: 'Small rounded deep-indigo furry creature companion with big glossy dark purple eyes, rosy lilac cheeks, glowing lilac bulb antenna, friendly open smile and waving paw'
-        },
-        {
-          id: 'energetic',
-          label: 'energetic',
-          line: "Big week. I'm tired just watching.",
-          src: 'images/pet-energetic.webp',
-          alt: 'Exact same small rounded deep-indigo purple furry creature companion with big glossy dark purple eyes, rosy lilac cheeks and glowing lilac bulb antenna, mid-jump with both arms raised high, big excited grin, subtle motion lines around it, same painterly 3D rendering style and soft lighting, on a plain solid dark navy #11142B background, no other animals, no people, no scenery'
-        },
-        {
-          id: 'sleepy',
-          label: 'sleepy',
-          line: 'Zzz. Quiet week.',
-          src: 'images/pet-sleepy.webp',
-          alt: 'Exact same small rounded deep-indigo purple furry creature companion curled up and slumped peacefully with eyes closed, small floating zzz letters nearby, antenna bulb light dimmed and drooping slightly, same painterly 3D rendering style and soft lighting, on a plain solid dark navy #11142B background, no other animals, no people, no scenery'
-        },
-        {
-          id: 'worried',
-          label: 'worried',
-          line: "Something in the homelab is down. Don't tell him.",
-          src: 'images/pet-worried.webp',
-          alt: 'Exact same small rounded deep-indigo purple furry creature companion with both fuzzy hands pressed on its cheeks, eyebrows raised high in worry, wide nervous eyes, antenna bulb light glowing bright red in alert, same painterly 3D rendering style and soft lighting, on a plain solid dark navy #11142B background, no other animals, no people, no scenery'
-        }
-      ];
-
-      let currentPetIndex = 0;
-      const petBtn = document.getElementById('petBtn');
-      const petImg = document.getElementById('petImg');
-      const petSpeech = document.getElementById('petSpeech');
-      const petStateLabel = document.getElementById('petStateLabel');
-      const petDots = document.querySelectorAll('.pet-state-dot');
-
-      function renderPet(index) {
-        currentPetIndex = (index + petStates.length) % petStates.length;
-        const state = petStates[currentPetIndex];
-        if (petImg) {
-          petImg.src = state.src;
-          petImg.alt = state.alt;
-          petImg.classList.toggle('is-energetic', state.id === 'energetic');
-        }
-        if (petSpeech) petSpeech.textContent = state.line;
-        if (petStateLabel) petStateLabel.textContent = state.label;
-        petDots.forEach((dot, i) => {
-          dot.setAttribute('aria-pressed', i === currentPetIndex ? 'true' : 'false');
-        });
-      }
-
-      const initialMood = document.body.dataset.mood || 'normal';
-      renderPet(Math.max(0, petStates.findIndex((s) => s.id === initialMood)));
-
-      if (petBtn) {
-        petBtn.addEventListener('click', () => {
-          renderPet(currentPetIndex + 1);
-        });
-      }
-
-      petDots.forEach((dot, i) => {
-        dot.addEventListener('click', () => {
-          renderPet(i);
-        });
-      });
-
       // All projects overview
       const allProjectsBtn = document.getElementById('allProjectsBtn');
       const overview = document.getElementById('all-projects');

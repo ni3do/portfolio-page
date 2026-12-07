@@ -38,7 +38,7 @@ class Render(unittest.TestCase):
         stats["projects"]["second-brain"]["value"] = 512
         out = page(stats)
         self.assertIn("4 242", out)
-        self.assertIn("Search 512 wiki pages", out)
+        self.assertIn('<span class="metric-big">512</span>', out)
 
     def test_status_drives_badge_footer_and_colour(self):
         stats = copy.deepcopy(STATS)
@@ -60,9 +60,22 @@ class Render(unittest.TestCase):
     def test_mood_attribute(self):
         stats = copy.deepcopy(STATS)
         stats["mood"] = "worried"
-        self.assertIn('<body data-mood="worried">', page(stats))
+        out = page(stats)
+        self.assertIn('<body data-mood="worried">', out)
+        self.assertEqual(re.findall(r'src="images/pet-[^"]+\.webp"', out), ['src="images/pet-worried.webp"'])
+        self.assertNotIn("pet-state-dot", out)
         stats["mood"] = "<script>"
         self.assertIn('<body data-mood="normal">', page(stats))
+
+    def test_homelab_uses_plex_hours_for_its_charts(self):
+        stats = copy.deepcopy(STATS)
+        stats["projects"]["homelab"]["plex_hours_weekly"] = [5.0, 0.0, 9.5, None]
+        out = page(stats)
+        featured = out.split('id="homelab"', 1)[1].split("</article>", 1)[0]
+        overview = out.split('id="ov-homelab"', 1)[1].split('id="ov-', 1)[0]
+        self.assertIn("Plex watch hours per completed week", featured)
+        self.assertIn("Plex watch hours per completed week", overview)
+        self.assertNotIn("Commits per week", featured + overview)
 
     def test_text_is_escaped(self):
         meta = copy.deepcopy(META)
