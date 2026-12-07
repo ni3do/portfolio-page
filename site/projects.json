@@ -24,7 +24,7 @@
     {
       "id": "second-brain", "name": "Second brain", "tag": "Obsidian · LLM",
       "desc": "An LLM-maintained wiki in Obsidian that agents ingest, query and lint.",
-      "thumb": {"kind": "wide", "src": "images/second-brain-graph.webp", "alt": "Obsidian Graph View of my second brain"},
+      "thumb": {"kind": "wide", "src": "images/second-brain-graph.webp", "alt": "Obsidian Graph View of my second brain", "width": 1020, "height": 630},
       "metric": "{value} wiki pages",
       "driver": "use: pages added in the last 30 days"
     },

@@ -77,15 +77,15 @@ def fmt_day(iso: str | None, today: dt.date) -> str | None:
 
 
 def spark_svg(values: list, color: str, uid: str) -> str:
-    """The 360×40 sparkline used on every card. None values leave gaps."""
+    """Render the trend chart, leaving gaps where a value is missing."""
     n = len(values)
     real = [v for v in values if v is not None]
-    lines = ['<svg viewBox="0 0 360 40" fill="none">',
+    lines = ['<svg viewBox="0 0 360 104" fill="none">',
              f'<defs><linearGradient id="spark-{uid}" x1="0" y1="0" x2="0" y2="1">'
              f'<stop offset="0%" stop-color="{color}" stop-opacity="0.28"/>'
              f'<stop offset="100%" stop-color="{color}" stop-opacity="0"/></linearGradient></defs>',
-             '<line x1="0" y1="10" x2="360" y2="10" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>',
-             '<line x1="0" y1="32" x2="360" y2="32" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>']
+             *[f'<line x1="0" y1="{y}" x2="360" y2="{y}" stroke="#2E3866" '
+               'stroke-dasharray="3 3" stroke-width="1"/>' for y in (16, 52, 88)]]
     if not real or n < 2:
         lines.append("</svg>")
         return "".join(lines)
@@ -94,7 +94,7 @@ def spark_svg(values: list, color: str, uid: str) -> str:
 
     def xy(i, v):
         x = 4 + i * 350 / (n - 1)
-        y = 20.5 if span == 0 else 35 - (v - lo) / span * 29
+        y = 52 if span == 0 else 88 - (v - lo) / span * 72
         return round(x), round(y)
 
     runs, cur = [], []
@@ -111,7 +111,7 @@ def spark_svg(values: list, color: str, uid: str) -> str:
                     for run in runs)
     last = runs[-1]
     if len(last) > 1:
-        area = "M" + " L".join(f"{x} {y}" for x, y in last) + f" L{last[-1][0]} 38 L{last[0][0]} 38 Z"
+        area = "M" + " L".join(f"{x} {y}" for x, y in last) + f" L{last[-1][0]} 100 L{last[0][0]} 100 Z"
         lines.append(f'<path d="{area}" fill="url(#spark-{uid})"/>')
     lines.append(f'<path class="spark-path" d="{path}" stroke="{color}" stroke-width="1.8" '
                  'stroke-linecap="round" stroke-linejoin="round"/>')
@@ -142,18 +142,18 @@ def training_bars(history: list, weeks: list[str], today: dt.date) -> str:
     labels = [fmt_day(w, today) for w in weeks[-4:]]
     top = max(4, math.ceil(max(vals + [0]) / 2) * 2)
     strokes = ["#7AA2F7", "#7AA2F7", "#C77DFF", "#9ECE6A"]
-    out = [f'<text x="394" y="28" font-family="Gelasio, serif" font-size="10" fill="#ADBAFF">{fmt_num(top)}h</text>',
-           f'<text x="394" y="88" font-family="Gelasio, serif" font-size="10" fill="#ADBAFF">{fmt_num(top / 2)}h</text>',
-           '<text x="394" y="148" font-family="Gelasio, serif" font-size="10" fill="#ADBAFF">0h</text>']
+    out = [f'<text x="394" y="25" font-family="Gelasio, serif" font-size="14" fill="#ADBAFF">{fmt_num(top)}h</text>',
+           f'<text x="394" y="110" font-family="Gelasio, serif" font-size="14" fill="#ADBAFF">{fmt_num(top / 2)}h</text>',
+           '<text x="394" y="195" font-family="Gelasio, serif" font-size="14" fill="#ADBAFF">0h</text>']
     for i, v in enumerate(vals):
-        h = max(2, round(v / top * 120))
+        h = max(2, round(v / top * 170))
         x = 38 + i * 90
         sw = "1.2" if i >= 2 else "1"
-        out.append(f'<rect x="{x}" y="{144 - h}" width="52" height="{h}" rx="5" fill="#2E3E73" '
+        out.append(f'<rect x="{x}" y="{190 - h}" width="52" height="{h}" rx="5" fill="#2E3E73" '
                    f'stroke="{strokes[i]}" stroke-width="{sw}"><title>{fmt_num(round(v, 1))} h</title></rect>')
     for i, label in enumerate(labels):
-        out.append(f'<text x="{64 + i * 90}" y="166" text-anchor="middle" font-family="Arimo, sans-serif" '
-                   f'font-size="10" fill="#ADBAFF">{esc(label)}</text>')
+        out.append(f'<text x="{64 + i * 90}" y="216" text-anchor="middle" font-family="Arimo, sans-serif" '
+                   f'font-size="14" fill="#ADBAFF">{esc(label)}</text>')
     return "\n                  ".join(out)
 
 
@@ -251,7 +251,7 @@ class Page:
         if pid == "training" and self.week_in_progress():
             values = values[:-1]  # a half-finished week reads like a drop
         color = STATUS[self.status(pid)]["color"]
-        return (f'<div class="telemetry-spark" aria-label="{esc(label)}" title="{esc(label)}">\n              '
+        return (f'<div class="telemetry-spark" role="img" aria-label="{esc(label)}" title="{esc(label)}">\n              '
                 f'{spark_svg(values, color, pid)}\n            </div>')
 
     def meta_block(self, pid):
@@ -316,7 +316,7 @@ class Page:
         t = m.get("thumb")
         if t and t["kind"] == "wide":
             return (f'<div class="ov-thumb"><img class="ov-wide" src="{esc(t["src"])}" alt="{esc(t["alt"])}" '
-                    'loading="lazy" width="1200" height="712"></div>')
+                    f'loading="lazy" width="{esc(t.get("width", 1200))}" height="{esc(t.get("height", 712))}"></div>')
         if t and t["kind"] == "phones":
             imgs = "".join(f'<img class="ov-phone" src="{esc(s)}" alt="" loading="lazy" width="360" height="783">'
                            for s in t["src"])
@@ -366,7 +366,7 @@ class Page:
                 if not any(value is not None for value in values):
                     return '<div class="homelab-sub">History unavailable</div>'
                 return ('<div role="img" aria-label="Plex watch hours per week, last 8 completed weeks">'
-                        f'{mini_bars(values, skip_missing=True)}</div>')
+                        f'{mini_bars(values, height=40, skip_missing=True)}</div>')
             if kind == "training-bars":
                 hist, wk = p("training").get("history") or [0] * 4, weeks or [""] * 4
                 if self.week_in_progress():

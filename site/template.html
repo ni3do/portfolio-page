@@ -187,8 +187,8 @@
     }
 
     .pet-img {
-      width: 320px;
-      height: 320px;
+      width: clamp(200px, 24vw, 300px);
+      height: auto;
       object-fit: contain;
       display: block;
       flex-shrink: 0;
@@ -568,18 +568,19 @@
 
     .telemetry-spark {
       width: 100%;
-      height: 52px;
+      aspect-ratio: 360 / 104;
+      min-height: 76px;
       background: var(--diag-inner);
       border: 1px solid var(--card-rule);
       border-radius: 8px;
-      padding: 6px 10px 4px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
     }
 
     .telemetry-spark svg {
       width: 100%;
-      height: 100%;
+      height: auto;
       display: block;
       overflow: visible;
     }
@@ -777,7 +778,7 @@
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 7px;
     }
 
@@ -827,24 +828,30 @@
     }
 
     .homelab-wide {
-      grid-column: span 3;
+      grid-column: 1 / -1;
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
       padding: 8px 12px;
     }
 
+    .homelab-wide svg {
+      display: block;
+      width: 100%;
+      max-width: 112px;
+      height: auto;
+    }
+
     /* --- DIAGRAM 3: Training system --- */
     .diag-training {
-      width: 100%;
-      height: 100%;
+      width: min(100%, 460px);
       background: var(--diag-inner);
       border: 1px solid var(--diag-line);
       border-radius: 8px;
       padding: 12px 14px 10px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 8px;
     }
 
     .training-head {
@@ -858,11 +865,16 @@
 
     .training-svg {
       width: 100%;
-      height: 185px;
+      height: auto;
       overflow: visible;
     }
 
     /* --- DIAGRAM 4: Second brain --- */
+    #training .card-diagram,
+    #second-brain .card-diagram {
+      height: auto;
+    }
+
     .brain-graph {
       display: block;
       width: min(100%, 380px);
@@ -1417,14 +1429,11 @@
       }
 
       .about-greeting {
-        flex-direction: column;
-        align-items: flex-start;
         gap: 16px;
       }
 
       .pet-img {
-        width: 200px;
-        height: 200px;
+        width: clamp(104px, 30vw, 200px);
       }
 
       .pet-speech {
@@ -1463,7 +1472,7 @@
       }
 
       .projects-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         row-gap: 24px;
       }
 
@@ -1501,6 +1510,32 @@
         gap: 6px;
         padding: 16px 20px;
         font-size: 10px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .topbar-inner,
+      .page-col,
+      .footer-inner {
+        padding-inline: 16px;
+      }
+
+      .topnav {
+        gap: 10px;
+      }
+
+      .card-top,
+      .ov-top {
+        flex-wrap: wrap;
+        row-gap: 6px;
+      }
+
+      .homelab-wide {
+        padding-inline: 8px;
+      }
+
+      .training-svg text {
+        font-size: 19px;
       }
     }
 
@@ -1613,6 +1648,8 @@
     .ov-thumb .ov-wide { width: 100%; height: 110px; }
     .ov-thumb .ov-phone { width: 74px; height: 110px; border-radius: 12px 12px 0 0; object-position: top; }
     .ov-thumb svg { width: 100%; height: 96px; margin-bottom: 12px; }
+    #ov-second-brain .ov-thumb { height: auto; padding: 0; aspect-ratio: 102 / 63; }
+    #ov-second-brain .ov-wide { height: auto; object-fit: contain; border: 0; border-radius: 0; }
     .ov-thumb-empty {
       align-items: center;
       padding: 0 16px;
@@ -1783,20 +1820,8 @@
                 <span class="metric-label">artifacts published</span>
               </div>
             </div>
-            <!--@spark artifact-publisher--><div class="telemetry-spark" aria-label="Artifacts published, cumulative, last 14 weeks" title="Artifacts published, cumulative, last 14 weeks">
-              <svg viewBox="0 0 360 40" fill="none">
-                <defs>
-                  <linearGradient id="sparkGrad1" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#73DACA" stop-opacity="0.28"/>
-                    <stop offset="100%" stop-color="#73DACA" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <line x1="0" y1="10" x2="360" y2="10" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
-                <line x1="0" y1="32" x2="360" y2="32" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
-                <path d="M4 35 L31 34 L58 34 L85 34 L112 33 L139 31 L166 14 L192 11 L219 9 L246 8 L273 8 L300 7 L327 6 L354 6 L354 38 L4 38 Z" fill="url(#sparkGrad1)"/>
-                <path class="spark-path" d="M4 35 L31 34 L58 34 L85 34 L112 33 L139 31 L166 14 L192 11 L219 9 L246 8 L273 8 L300 7 L327 6 L354 6" stroke="#73DACA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="354" cy="6" r="3" fill="#73DACA"/>
-              </svg>
+            <!--@spark artifact-publisher--><div class="telemetry-spark" role="img" aria-label="Artifacts published, cumulative, last 14 weeks" title="Artifacts published, cumulative, last 14 weeks">
+              <svg viewBox="0 0 360 104" fill="none"><defs><linearGradient id="spark-artifact-publisher" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#73DACA" stop-opacity="0.28"/><stop offset="100%" stop-color="#73DACA" stop-opacity="0"/></linearGradient></defs><line x1="0" y1="16" x2="360" y2="16" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/><line x1="0" y1="52" x2="360" y2="52" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/><line x1="0" y1="88" x2="360" y2="88" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/><path d="M4 88 L31 88 L58 87 L85 86 L112 81 L139 37 L166 28 L192 23 L219 21 L246 20 L273 18 L300 17 L327 16 L354 16 L354 100 L4 100 Z" fill="url(#spark-artifact-publisher)"/><path class="spark-path" d="M4 88 L31 88 L58 87 L85 86 L112 81 L139 37 L166 28 L192 23 L219 21 L246 20 L273 18 L300 17 L327 16 L354 16" stroke="#73DACA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="354" cy="16" r="3" fill="#73DACA"/></svg>
             </div><!--/@-->
             <!--@meta artifact-publisher--><div class="telemetry-meta">
               <span class="telemetry-live"><span class="live-dot" aria-hidden="true"></span> updated daily</span>
@@ -1911,22 +1936,21 @@
                   <span>Weekly hours</span>
                   <span>Last 4 weeks</span>
                 </div>
-                <svg class="training-svg" viewBox="0 0 420 180" fill="none">
-                  <line x1="12" y1="24" x2="386" y2="24" stroke="#2E3866" stroke-dasharray="4 4" stroke-width="1"/>
-                  <line x1="12" y1="84" x2="386" y2="84" stroke="#2E3866" stroke-dasharray="4 4" stroke-width="1"/>
-                  <line x1="12" y1="144" x2="386" y2="144" stroke="#2E3866" stroke-dasharray="4 4" stroke-width="1"/>
-                  <!--@training-bars training--><text x="394" y="28" font-family="Gelasio, serif" font-size="10" fill="#ADBAFF">4h</text>
-                  <text x="394" y="88" font-family="Gelasio, serif" font-size="10" fill="#ADBAFF">2h</text>
-                  <text x="394" y="148" font-family="Gelasio, serif" font-size="10" fill="#ADBAFF">0h</text>
-                  <!-- Weekly bars summing to 10.4 h -->
-                  <rect x="38" y="42" width="52" height="102" rx="5" fill="#2E3E73" stroke="#7AA2F7" stroke-width="1"/>
-                  <rect x="128" y="108" width="52" height="36" rx="5" fill="#2E3E73" stroke="#7AA2F7" stroke-width="1"/>
-                  <rect x="218" y="102" width="52" height="42" rx="5" fill="#2E3E73" stroke="#C77DFF" stroke-width="1.2"/>
-                  <rect x="308" y="60" width="52" height="84" rx="5" fill="#2E3E73" stroke="#9ECE6A" stroke-width="1.2"/>
-                  <text x="64" y="166" text-anchor="middle" font-family="Arimo, sans-serif" font-size="10" fill="#ADBAFF">15 Nov</text>
-                  <text x="154" y="166" text-anchor="middle" font-family="Arimo, sans-serif" font-size="10" fill="#ADBAFF">22 Nov</text>
-                  <text x="244" y="166" text-anchor="middle" font-family="Arimo, sans-serif" font-size="10" fill="#ADBAFF">29 Nov</text>
-                  <text x="334" y="166" text-anchor="middle" font-family="Arimo, sans-serif" font-size="10" fill="#ADBAFF">6 Dec</text><!--/@-->
+                <svg class="training-svg" viewBox="0 0 430 230" fill="none">
+                  <line x1="12" y1="20" x2="386" y2="20" stroke="#2E3866" stroke-dasharray="4 4" stroke-width="1"/>
+                  <line x1="12" y1="105" x2="386" y2="105" stroke="#2E3866" stroke-dasharray="4 4" stroke-width="1"/>
+                  <line x1="12" y1="190" x2="386" y2="190" stroke="#2E3866" stroke-dasharray="4 4" stroke-width="1"/>
+                  <!--@training-bars training--><text x="394" y="25" font-family="Gelasio, serif" font-size="14" fill="#ADBAFF">4h</text>
+                  <text x="394" y="110" font-family="Gelasio, serif" font-size="14" fill="#ADBAFF">2h</text>
+                  <text x="394" y="195" font-family="Gelasio, serif" font-size="14" fill="#ADBAFF">0h</text>
+                  <rect x="38" y="46" width="52" height="144" rx="5" fill="#2E3E73" stroke="#7AA2F7" stroke-width="1"><title>3.4 h</title></rect>
+                  <rect x="128" y="139" width="52" height="51" rx="5" fill="#2E3E73" stroke="#7AA2F7" stroke-width="1"><title>1.2 h</title></rect>
+                  <rect x="218" y="131" width="52" height="59" rx="5" fill="#2E3E73" stroke="#C77DFF" stroke-width="1.2"><title>1.4 h</title></rect>
+                  <rect x="308" y="71" width="52" height="119" rx="5" fill="#2E3E73" stroke="#9ECE6A" stroke-width="1.2"><title>2.8 h</title></rect>
+                  <text x="64" y="216" text-anchor="middle" font-family="Arimo, sans-serif" font-size="14" fill="#ADBAFF">15 Nov</text>
+                  <text x="154" y="216" text-anchor="middle" font-family="Arimo, sans-serif" font-size="14" fill="#ADBAFF">22 Nov</text>
+                  <text x="244" y="216" text-anchor="middle" font-family="Arimo, sans-serif" font-size="14" fill="#ADBAFF">29 Nov</text>
+                  <text x="334" y="216" text-anchor="middle" font-family="Arimo, sans-serif" font-size="14" fill="#ADBAFF">6 Dec</text><!--/@-->
                 </svg>
               </div>
             </div>
@@ -1939,20 +1963,8 @@
                 <span class="metric-label">training · last 30 days</span>
               </div>
             </div>
-            <!--@spark training--><div class="telemetry-spark" aria-label="Training hours per week, last 14 weeks" title="Training hours per week, last 14 weeks">
-              <svg viewBox="0 0 360 40" fill="none">
-                <defs>
-                  <linearGradient id="sparkGrad3" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#9ECE6A" stop-opacity="0.25"/>
-                    <stop offset="100%" stop-color="#9ECE6A" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <line x1="0" y1="12" x2="360" y2="12" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
-                <line x1="0" y1="32" x2="360" y2="32" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
-                <path d="M4 25 L31 31 L58 10 L85 8 L112 35 L139 33 L166 20 L192 35 L219 6 L246 27 L273 20 L300 30 L327 29 L354 23 L354 38 L4 38 Z" fill="url(#sparkGrad3)"/>
-                <path class="spark-path" d="M4 25 L31 31 L58 10 L85 8 L112 35 L139 33 L166 20 L192 35 L219 6 L246 27 L273 20 L300 30 L327 29 L354 23" stroke="#9ECE6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="354" cy="23" r="3" fill="#9ECE6A"/>
-              </svg>
+            <!--@spark training--><div class="telemetry-spark" role="img" aria-label="Training hours per week, last 14 weeks" title="Training hours per week, last 14 weeks">
+              <svg viewBox="0 0 360 104" fill="none"><defs><linearGradient id="spark-training" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9ECE6A" stop-opacity="0.28"/><stop offset="100%" stop-color="#9ECE6A" stop-opacity="0"/></linearGradient></defs><line x1="0" y1="16" x2="360" y2="16" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/><line x1="0" y1="52" x2="360" y2="52" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/><line x1="0" y1="88" x2="360" y2="88" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/><path d="M4 78 L33 27 L62 20 L92 88 L121 83 L150 51 L179 88 L208 16 L237 68 L266 51 L296 75 L325 73 L354 58 L354 100 L4 100 Z" fill="url(#spark-training)"/><path class="spark-path" d="M4 78 L33 27 L62 20 L92 88 L121 83 L150 51 L179 88 L208 16 L237 68 L266 51 L296 75 L325 73 L354 58" stroke="#9ECE6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="354" cy="58" r="3" fill="#9ECE6A"/></svg>
             </div><!--/@-->
             <!--@meta training--><div class="telemetry-meta">
               <span class="telemetry-live"><span class="live-dot is-running" aria-hidden="true"></span> updated daily</span>
@@ -1994,20 +2006,8 @@
                 <span class="metric-label">in 30 days</span>
               </div><!--/@-->
             </div>
-            <!--@spark second-brain--><div class="telemetry-spark" aria-label="Wiki pages, last 14 weeks" title="Wiki pages, last 14 weeks">
-              <svg viewBox="0 0 360 40" fill="none">
-                <defs>
-                  <linearGradient id="sparkGrad4" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#9ECE6A" stop-opacity="0.25"/>
-                    <stop offset="100%" stop-color="#9ECE6A" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <line x1="0" y1="12" x2="360" y2="12" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
-                <line x1="0" y1="32" x2="360" y2="32" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
-                <path d="M4 35 L31 34 L58 33 L85 32 L112 32 L139 31 L166 28 L192 26 L219 21 L246 21 L273 21 L300 13 L327 10 L354 6 L354 38 L4 38 Z" fill="url(#sparkGrad4)"/>
-                <path class="spark-path" d="M4 35 L31 34 L58 33 L85 32 L112 32 L139 31 L166 28 L192 26 L219 21 L246 21 L273 21 L300 13 L327 10 L354 6" stroke="#9ECE6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="354" cy="6" r="3" fill="#9ECE6A"/>
-              </svg>
+            <!--@spark second-brain--><div class="telemetry-spark" role="img" aria-label="Wiki pages, last 14 weeks" title="Wiki pages, last 14 weeks">
+              <svg viewBox="0 0 360 104" fill="none"><defs><linearGradient id="spark-second-brain" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9ECE6A" stop-opacity="0.28"/><stop offset="100%" stop-color="#9ECE6A" stop-opacity="0"/></linearGradient></defs><line x1="0" y1="16" x2="360" y2="16" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/><line x1="0" y1="52" x2="360" y2="52" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/><line x1="0" y1="88" x2="360" y2="88" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/><path d="M4 88 L31 84 L58 83 L85 83 L112 81 L139 72 L166 68 L192 54 L219 54 L246 54 L273 34 L300 27 L327 16 L354 16 L354 100 L4 100 Z" fill="url(#spark-second-brain)"/><path class="spark-path" d="M4 88 L31 84 L58 83 L85 83 L112 81 L139 72 L166 68 L192 54 L219 54 L246 54 L273 34 L300 27 L327 16 L354 16" stroke="#9ECE6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="354" cy="16" r="3" fill="#9ECE6A"/></svg>
             </div><!--/@-->
             <!--@meta second-brain--><div class="telemetry-meta">
               <span class="telemetry-live"><span class="live-dot is-running" aria-hidden="true"></span> updated daily</span>
@@ -2050,20 +2050,8 @@
                 <span class="metric-label">voice notes</span>
               </div><!--/@-->
             </div>
-            <!--@spark kymono--><div class="telemetry-spark" aria-label="Wardrobe items tracked, last 14 weeks" title="Wardrobe items tracked, last 14 weeks">
-              <svg viewBox="0 0 360 40" fill="none">
-                <defs>
-                  <linearGradient id="sparkGrad5" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#73DACA" stop-opacity="0.28"/>
-                    <stop offset="100%" stop-color="#73DACA" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <line x1="0" y1="12" x2="360" y2="12" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
-                <line x1="0" y1="32" x2="360" y2="32" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
-                <path d="M4 35 L31 35 L58 35 L85 35 L112 35 L139 35 L166 35 L192 35 L219 35 L246 35 L273 35 L300 6 L327 6 L354 6 L354 38 L4 38 Z" fill="url(#sparkGrad5)"/>
-                <path class="spark-path" d="M4 35 L31 35 L58 35 L85 35 L112 35 L139 35 L166 35 L192 35 L219 35 L246 35 L273 35 L300 6 L327 6 L354 6" stroke="#73DACA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="354" cy="6" r="3" fill="#73DACA"/>
-              </svg>
+            <!--@spark kymono--><div class="telemetry-spark" role="img" aria-label="Wardrobe items tracked, last 14 weeks" title="Wardrobe items tracked, last 14 weeks">
+              <svg viewBox="0 0 360 104" fill="none"><defs><linearGradient id="spark-kymono" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#73DACA" stop-opacity="0.28"/><stop offset="100%" stop-color="#73DACA" stop-opacity="0"/></linearGradient></defs><line x1="0" y1="16" x2="360" y2="16" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/><line x1="0" y1="52" x2="360" y2="52" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/><line x1="0" y1="88" x2="360" y2="88" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/><path d="M4 88 L31 88 L58 88 L85 88 L112 88 L139 88 L166 88 L192 88 L219 88 L246 88 L273 16 L300 16 L327 16 L354 16 L354 100 L4 100 Z" fill="url(#spark-kymono)"/><path class="spark-path" d="M4 88 L31 88 L58 88 L85 88 L112 88 L139 88 L166 88 L192 88 L219 88 L246 88 L273 16 L300 16 L327 16 L354 16" stroke="#73DACA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="354" cy="16" r="3" fill="#73DACA"/></svg>
             </div><!--/@-->
             <!--@meta kymono--><div class="telemetry-meta">
               <span class="telemetry-live"><span class="live-dot" aria-hidden="true"></span> updated daily</span>
