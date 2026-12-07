@@ -1,0 +1,95 @@
+{
+  "_comment": "Overview metadata. Numbers and statuses come from stats.json; only facts that do not change daily live here.",
+  "projects": [
+    {
+      "id": "artifact-publisher", "name": "Artifact Publisher", "tag": "Agent tooling",
+      "desc": "Turns the HTML an agent finished into a share link anyone can open.",
+      "href": "https://artifactpublisher.com",
+      "thumb": {"kind": "wide", "src": "images/ap-home.webp", "alt": "Artifact Publisher landing page"},
+      "metric": "{value} artifacts published",
+      "driver": "commits to the artifact-publisher repo"
+    },
+    {
+      "id": "homelab", "name": "Homelab “Jarvis”", "tag": "k3s · Argo CD",
+      "desc": "Single-node k3s cluster, deployed with Argo CD; Plex included.",
+      "metric": "{apps} apps in Git",
+      "driver": "use: the apps it runs"
+    },
+    {
+      "id": "training", "name": "Training system", "tag": "Data · ML",
+      "desc": "Dashboards and tools that make sense of what my watches record.",
+      "metric": "{hours_30d} h in 30 days",
+      "driver": "use: training logged in the last 30 days"
+    },
+    {
+      "id": "second-brain", "name": "Second brain", "tag": "Obsidian · LLM",
+      "desc": "An LLM-maintained wiki in Obsidian that agents ingest, query and lint.",
+      "metric": "{value} wiki pages",
+      "driver": "use: pages added in the last 30 days"
+    },
+    {
+      "id": "kymono", "name": "Kymono", "tag": "iPhone app",
+      "desc": "My companion app: voice notes, reading and a digital wardrobe, all feeding my second brain.",
+      "thumb": {"kind": "phones", "src": ["images/kymono-captures.webp", "images/kymono-wardrobe.webp", "images/kymono-clothes.webp"], "alt": "Kymono screens"},
+      "metric": "{value} wardrobe items",
+      "driver": "commits to Kymono in k-lab"
+    },
+    {
+      "id": "kymise", "name": "Kymise", "tag": "iPhone app",
+      "desc": "Pantry app for the iPhone: import receipts, scan shelves and keep track of what is at home.",
+      "thumb": {"kind": "phones", "src": ["images/kymise-stock.webp"], "alt": "Kymise stock list"},
+      "driver": "commits to Kymise in k-lab"
+    },
+    {
+      "id": "kyburz-table", "name": "The Kyburz Table", "tag": "Web app",
+      "desc": "My recipe site. Astro with server rendering, SQLite for ratings and comments, and a Claude Code sidecar that imports recipes.",
+      "thumb": {"kind": "wide", "src": "images/table-grid.webp", "alt": "Recipe grid of The Kyburz Table"},
+      "metric": "{value} recipes",
+      "driver": "use: the site is live"
+    },
+    {
+      "id": "agents", "name": "Agent system", "tag": "Agents",
+      "desc": "Agents with shared skills, memory, routines and MCP connectors, in open formats so the same setup runs in OpenClaw and Hermes.",
+      "metric": "{value} agents · {skills} skills",
+      "driver": "commits to the agents repo"
+    },
+    {
+      "id": "k-lab", "name": "k-lab", "tag": "Monorepo",
+      "desc": "The monorepo where everything runs: the homelab, Kymono, Kymise, an agent marketplace and the Hermes deployment.",
+      "driver": "commits to k-lab"
+    },
+    {
+      "id": "home-assistant", "name": "Home Assistant", "tag": "Smart home",
+      "desc": "My Home Assistant configuration, kept in Git.",
+      "driver": "commits to the configuration repo"
+    },
+    {
+      "id": "dotfiles", "name": "dotfiles", "tag": "Tooling",
+      "desc": "My shell and editor setup, with a headless profile for servers.",
+      "href": "https://github.com/ni3do/dotfiles",
+      "driver": "commits to the dotfiles repo"
+    },
+    {
+      "id": "swiss-alps-100", "name": "Swiss Alps 100 archive", "tag": "Training",
+      "desc": "Read-only archive of my Swiss Alps 100K: the race plan and the finish.",
+      "driver": "commits to the archive repo"
+    },
+    {
+      "id": "ralph-loop", "name": "Ralph Loop", "tag": "Agent tooling",
+      "desc": "Plan and build loops with Claude Code, held in check by ruff, mypy and pytest.",
+      "href": "https://github.com/ni3do/ralph-loop",
+      "driver": "commits to the ralph-loop repo"
+    },
+    {
+      "id": "pi-remote-agent", "name": "pi-remote-agent", "tag": "Agent tooling",
+      "desc": "A pi coding agent on my server, reachable from Discord, Slack or an HTTP API. Runs in Docker.",
+      "href": "https://github.com/ni3do/pi-remote-agent",
+      "driver": "commits to the pi-remote-agent repo"
+    },
+    {
+      "id": "eth", "name": "ETH Zürich", "tag": "Studies",
+      "desc": "Projects from my computer science studies: distributed hypergraph neural networks, road segmentation, probabilistic AI and more.",
+      "driver": "finished"
+    }
+  ]
+}
