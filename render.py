@@ -76,7 +76,13 @@ def fmt_day(iso: str | None, today: dt.date) -> str | None:
 # ------------------------------------------------------------------ charts
 
 
-def spark_svg(values: list, color: str, uid: str) -> str:
+def point_title(value, index: int, labels: list[str], unit: str) -> str:
+    date = labels[index] if index < len(labels) else None
+    week = f"Week ending {date}" if date else f"Week {index + 1}"
+    return f"<title>{esc(week)} · {esc(fmt_num(value, unit))}</title>"
+
+
+def spark_svg(values: list, color: str, uid: str, labels: list[str] | None = None, unit: str = "") -> str:
     """Render the trend chart, leaving gaps where a value is missing."""
     n = len(values)
     real = [v for v in values if v is not None]
@@ -84,17 +90,19 @@ def spark_svg(values: list, color: str, uid: str) -> str:
              f'<defs><linearGradient id="spark-{uid}" x1="0" y1="0" x2="0" y2="1">'
              f'<stop offset="0%" stop-color="{color}" stop-opacity="0.28"/>'
              f'<stop offset="100%" stop-color="{color}" stop-opacity="0"/></linearGradient></defs>',
-             *[f'<line x1="0" y1="{y}" x2="360" y2="{y}" stroke="#2E3866" '
-               'stroke-dasharray="3 3" stroke-width="1"/>' for y in (16, 52, 88)]]
-    if not real or n < 2:
+             *[f'<line x1="8" y1="{y}" x2="308" y2="{y}" stroke="#2E3866" '
+               'stroke-dasharray="3 3" stroke-width="1"/>' for y in (14, 46, 78)]]
+    if not real:
         lines.append("</svg>")
         return "".join(lines)
     lo, hi = min(real), max(real)
     span = hi - lo
+    labels = labels or []
+    step = 300 / max(n - 1, 1)
 
     def xy(i, v):
-        x = 4 + i * 350 / (n - 1)
-        y = 52 if span == 0 else 88 - (v - lo) / span * 72
+        x = 158 if n == 1 else 8 + i * step
+        y = 46 if span == 0 else 78 - (v - lo) / span * 64
         return round(x), round(y)
 
     runs, cur = [], []
@@ -111,17 +119,31 @@ def spark_svg(values: list, color: str, uid: str) -> str:
                     for run in runs)
     last = runs[-1]
     if len(last) > 1:
-        area = "M" + " L".join(f"{x} {y}" for x, y in last) + f" L{last[-1][0]} 100 L{last[0][0]} 100 Z"
+        area = "M" + " L".join(f"{x} {y}" for x, y in last) + f" L{last[-1][0]} 83 L{last[0][0]} 83 Z"
         lines.append(f'<path d="{area}" fill="url(#spark-{uid})"/>')
     lines.append(f'<path class="spark-path" d="{path}" stroke="{color}" stroke-width="1.8" '
                  'stroke-linecap="round" stroke-linejoin="round"/>')
     lines.append(f'<circle cx="{last[-1][0]}" cy="{last[-1][1]}" r="3" fill="{color}"/>')
+    for y, value in ((18, hi), (82, lo)) if span else ((50, hi),):
+        lines.append(f'<text class="chart-label" x="354" y="{y}" text-anchor="end">{esc(fmt_num(value, unit))}</text>')
+    if labels and labels[0]:
+        lines.append(f'<text class="chart-label" x="8" y="101">{esc(labels[0])}</text>')
+    if len(labels) == n and n > 1 and labels[-1]:
+        lines.append(f'<text class="chart-label" x="308" y="101" text-anchor="end">{esc(labels[-1])}</text>')
+    for i, value in enumerate(values):
+        if value is None:
+            continue
+        x, _ = xy(i, value)
+        left, right = max(0, x - step / 2), min(312, x + step / 2)
+        lines.append(f'<rect class="chart-hit" x="{left:.1f}" y="7" width="{right - left:.1f}" '
+                     f'height="77" fill="transparent">{point_title(value, i, labels, unit)}</rect>')
     lines.append("</svg>")
     return "".join(lines)
 
 
 def mini_bars(values: list, width: int = 112, height: int = 24, gap: int = 6,
-              color: str = "#9ECE6A", last_color: str = "#73DACA", skip_missing: bool = False) -> str:
+              color: str = "#9ECE6A", last_color: str = "#73DACA", skip_missing: bool = False,
+              labels: list[str] | None = None, unit: str = "") -> str:
     n = len(values)
     bar = (width - gap * (n - 1) - 4) / n
     top = max([v or 0 for v in values] + [1])
@@ -132,14 +154,16 @@ def mini_bars(values: list, width: int = 112, height: int = 24, gap: int = 6,
         h = max(2, round((v or 0) / top * (height - 5)))
         x = 2 + i * (bar + gap)
         fill = last_color if i == n - 1 else color
-        out.append(f'<rect x="{x:.0f}" y="{height - 2 - h}" width="{bar:.0f}" height="{h}" rx="1.5" fill="{fill}"/>')
+        title = point_title(v, i, labels or [], unit) if v is not None else ""
+        out.append(f'<rect x="{x:.0f}" y="{height - 2 - h}" width="{bar:.0f}" height="{h}" '
+                   f'rx="1.5" fill="{fill}">{title}</rect>')
     out.append("</svg>")
     return "".join(out)
 
 
 def training_bars(history: list, weeks: list[str], today: dt.date) -> str:
     vals = [(v or 0) for v in history[-4:]]
-    labels = [fmt_day(w, today) for w in weeks[-4:]]
+    labels = [fmt_day(w, today) or "" for w in weeks[-4:]]
     top = max(4, math.ceil(max(vals + [0]) / 2) * 2)
     strokes = ["#7AA2F7", "#7AA2F7", "#C77DFF", "#9ECE6A"]
     out = [f'<text x="394" y="25" font-family="Gelasio, serif" font-size="14" fill="#ADBAFF">{fmt_num(top)}h</text>',
@@ -150,7 +174,7 @@ def training_bars(history: list, weeks: list[str], today: dt.date) -> str:
         x = 38 + i * 90
         sw = "1.2" if i >= 2 else "1"
         out.append(f'<rect x="{x}" y="{190 - h}" width="52" height="{h}" rx="5" fill="#2E3E73" '
-                   f'stroke="{strokes[i]}" stroke-width="{sw}"><title>{fmt_num(round(v, 1))} h</title></rect>')
+                   f'stroke="{strokes[i]}" stroke-width="{sw}">{point_title(v, i, labels, " h")}</rect>')
     for i, label in enumerate(labels):
         out.append(f'<text x="{64 + i * 90}" y="216" text-anchor="middle" font-family="Arimo, sans-serif" '
                    f'font-size="14" fill="#ADBAFF">{esc(label)}</text>')
@@ -241,6 +265,9 @@ class Page:
         values = self.proj("homelab").get("plex_hours_weekly") or []
         return values[:-1] if values and values[-1] is None else values
 
+    def chart_weeks(self, length: int) -> list[str]:
+        return [fmt_day(week, self.today) or "" for week in (self.stats.get("weeks") or [])[:length]]
+
     def spark(self, pid):
         key, label = self.SPARKS[pid]
         values = self.proj(pid).get(key) or []
@@ -251,8 +278,9 @@ class Page:
         if pid == "training" and self.week_in_progress():
             values = values[:-1]  # a half-finished week reads like a drop
         color = STATUS[self.status(pid)]["color"]
-        return (f'<div class="telemetry-spark" role="img" aria-label="{esc(label)}" title="{esc(label)}">\n              '
-                f'{spark_svg(values, color, pid)}\n            </div>')
+        unit = " h" if pid in ("homelab", "training") else ""
+        graph = spark_svg(values, color, pid, self.chart_weeks(len(values)), unit)
+        return f'<div class="telemetry-spark" role="img" aria-label="{esc(label)}">\n              {graph}\n            </div>'
 
     def meta_block(self, pid):
         st = STATUS[self.status(pid)]
@@ -332,7 +360,8 @@ class Page:
             series, label = p["history"], self.SPARKS.get(pid, ("", "Last 14 weeks"))[1]
         if series:
             bars = mini_bars(series, width=280, height=96, gap=6, color="#2E3E73",
-                             last_color=STATUS[self.status(pid)]["color"], skip_missing=pid == "homelab")
+                             last_color=STATUS[self.status(pid)]["color"], skip_missing=pid == "homelab",
+                             labels=self.chart_weeks(len(series)), unit=" h" if pid == "homelab" else "")
             return (f'<div class="ov-thumb" role="img" aria-label="{esc(label)}">'
                     f'{bars}</div>')
         if m.get("driver") == "finished":
@@ -362,11 +391,14 @@ class Page:
             if kind == "apps-tile":
                 return esc(f"{fmt_num(p('homelab').get('apps'))} apps in Git")
             if kind == "plex-bars":
-                values = self.plex_weeks()[-8:]
+                history = self.plex_weeks()
+                values = history[-8:]
                 if not any(value is not None for value in values):
                     return '<div class="homelab-sub">History unavailable</div>'
+                bars = mini_bars(values, height=40, skip_missing=True,
+                                 labels=self.chart_weeks(len(history))[-8:], unit=" h")
                 return ('<div role="img" aria-label="Plex watch hours per week, last 8 completed weeks">'
-                        f'{mini_bars(values, height=40, skip_missing=True)}</div>')
+                        f'{bars}</div>')
             if kind == "training-bars":
                 hist, wk = p("training").get("history") or [0] * 4, weeks or [""] * 4
                 if self.week_in_progress():
