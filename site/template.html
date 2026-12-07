@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simon Kyburz — kyburz.dev</title>
+  <meta name="description" content="Simon Kyburz: software engineer in the AI Engineering team at Optiver. Side projects with live numbers from my homelab.">
+  <link rel="icon" href="images/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600&family=Gelasio:wght@400;700&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #11142B;
+      --rule-col: #2E3866;
+      --rule-footer: #252E54;
+      --ink: #F0F2FF;
+      --ink-strong: #F0F2FF;
+      --accent: #C77DFF;
+      --warning: #FF729B;
+      --white: #11142B;
+      --muted-research: #ADBAFF;
+      --muted-card: #ADBAFF;
+      --muted-footer: #8B9AE0;
+      --pen: #F0F2FF;
+      --hand: #C77DFF;
+      --brain-fill: #E0AF68;
+      --machine-fill: #2E3E73;
+      --gear-ring: #2E3866;
+      --status-shipping: #73DACA;
+      --status-running: #9ECE6A;
+      --status-archived: #8B9AE0;
+      --card-bg: #202849;
+      --card-border: #323D6E;
+      --card-border-hover: #C77DFF;
+      --card-rule: #2D3763;
+      --tag-bg: #2A345E;
+      --diag-line: #3C4982;
+      --diag-fill: #1A213E;
+      --diag-dash: #2D3763;
+      --diag-inner: #151B33;
+      --diag-field: #252F56;
+      --diag-field-text: #ADBAFF;
+      --diag-sub: #ADBAFF;
+      --diag-glyph: #7A89CC;
+      --diag-dot: #73DACA;
+      --diag-slot: #1E2646;
+      --diag-arrow: #ADBAFF;
+      --diag-chevron: #7A89CC;
+      --diag-thatch: #7A89CC;
+      --diag-shadow: #090B1A;
+      --chart-guide: #2E3866;
+      --chart-line: #F0F2FF;
+      --chart-drop: #FF729B;
+      --font-sans: 'Arimo', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Gelasio', Georgia, serif;
+      --font-clock: 'Newsreader', Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --col-width: 1130px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Full-width top bar */
+    .topbar {
+      width: 100%;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .topbar-inner {
+      width: 100%;
+      max-width: var(--col-width);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+
+    .site-name {
+      font-family: var(--font-sans);
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -1px;
+      color: var(--ink-strong);
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 11px;
+      width: 100%;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Main centered column */
+    .page-col {
+      width: 100%;
+      max-width: var(--col-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* About */
+    .about {
+      padding-top: 48px;
+      padding-left: 46px;
+      max-width: 920px;
+      font-size: 18px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .about p + p {
+      margin-top: 18px;
+    }
+
+    .about-copy {
+      max-width: 734px;
+    }
+
+    /* Greeting row with large illustrated pet */
+    .about-greeting {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 24px;
+    }
+
+    .pet-widget {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .pet-btn {
+      appearance: none;
+      background: var(--bg);
+      border: 1px solid transparent;
+      border-radius: 22px;
+      padding: 4px;
+      width: 328px;
+      height: 328px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease;
+      flex-shrink: 0;
+    }
+
+    .pet-btn:hover {
+      border-color: var(--rule-col);
+      transform: translateY(-2px);
+    }
+
+    .pet-btn:active {
+      transform: scale(0.98);
+    }
+
+    .pet-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .pet-img {
+      width: 320px;
+      height: 320px;
+      object-fit: contain;
+      border-radius: 18px;
+      display: block;
+      transition: transform 220ms ease;
+    }
+
+    .pet-img.is-energetic {
+      animation: petBounce 0.9s ease-in-out infinite;
+    }
+
+    .pet-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      max-width: 420px;
+    }
+
+    .about-greeting-text {
+      margin: 0;
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 400;
+      color: var(--ink-strong);
+      letter-spacing: -0.4px;
+    }
+
+    .pet-speech-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .pet-speech {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 15px;
+      line-height: 22px;
+      color: var(--ink);
+    }
+
+    .pet-speech::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      background: var(--card-bg);
+      border-left: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--card-border);
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    .pet-states {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 2px;
+    }
+
+    .pet-state-dot {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--rule-col);
+      border-radius: 999px;
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    .pet-state-dot:hover {
+      border-color: var(--ink);
+    }
+
+    .pet-state-dot[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.15);
+    }
+
+    .pet-state-dot[data-state="worried"][aria-pressed="true"] {
+      background: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .pet-state-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--muted-research);
+      margin-left: 2px;
+    }
+
+    @keyframes petBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .about-email-link {
+      font-size: inherit;
+      line-height: inherit;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      white-space: nowrap;
+      transition: opacity 180ms ease;
+    }
+
+    .about-email-link .arrow {
+      display: inline-block;
+      transition: transform 180ms ease;
+    }
+
+    .about-email-link:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    /* Research interests */
+    .research-section {
+      margin-top: 64px;
+    }
+
+    .section-heading {
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: var(--ink-strong);
+    }
+
+    .research-list {
+      margin-top: 36px;
+      list-style: none;
+    }
+
+    .research-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(260px, auto) 1fr 32px;
+      align-items: center;
+      gap: 20px;
+      padding: 19px 0;
+      min-height: 69px;
+      cursor: default;
+    }
+
+    .research-row::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      border-top: 1px dashed var(--rule-col);
+      transform-origin: left center;
+    }
+
+    .research-row:last-child::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      border-bottom: 1px dashed var(--rule-col);
+      transform-origin: left center;
+    }
+
+    .js-motion .research-row::before,
+    .js-motion .research-row:last-child::after {
+      transform: scaleX(0);
+      transition: transform 500ms ease-out;
+    }
+
+    .js-motion .research-row.is-in::before,
+    .js-motion .research-row.is-in:last-child::after {
+      transform: scaleX(1);
+    }
+
+    .research-title {
+      font-size: 24px;
+      line-height: 30px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .research-desc {
+      font-size: 16px;
+      line-height: 21px;
+      font-weight: 400;
+      color: var(--muted-research);
+      transition: color 220ms ease;
+    }
+
+    .research-symbol {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pen);
+      transition: transform 220ms ease, color 220ms ease;
+    }
+
+    .research-row:hover .research-symbol {
+      transform: rotate(90deg);
+      color: var(--accent);
+    }
+
+    .research-row:hover .research-desc {
+      color: var(--ink);
+    }
+
+    /* Selected side projects */
+    .projects-section {
+      margin-top: 96px;
+    }
+
+    .projects-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .live-header-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--muted-card);
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--status-shipping);
+      box-shadow: 0 0 8px rgba(115, 218, 202, 0.7);
+      flex-shrink: 0;
+      animation: livePulse 2.4s ease-in-out infinite;
+    }
+
+    .live-dot.is-running {
+      background: var(--status-running);
+      box-shadow: 0 0 8px rgba(158, 206, 106, 0.65);
+    }
+
+    .live-dot.is-archived {
+      background: var(--status-archived);
+      box-shadow: none;
+      animation: none;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .projects-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 24px;
+      row-gap: 32px;
+      align-items: stretch;
+    }
+
+    .archived-grid {
+      margin-top: 32px;
+    }
+
+    .archived-grid[hidden] {
+      display: none;
+    }
+
+    /* Redesigned Project Card */
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 200ms ease, transform 160ms ease;
+    }
+
+    .js-motion .project-card {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 550ms ease-out, transform 550ms ease-out, border-color 200ms ease;
+    }
+
+    .js-motion .project-card.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-card:hover {
+      border-color: var(--card-border-hover);
+    }
+
+    .card-body {
+      padding: 24px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 24px;
+      line-height: 30px;
+      font-weight: 400;
+      color: var(--ink-strong);
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--tag-bg);
+      border-radius: 4px;
+      padding: 4px 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card-desc {
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 23px;
+      font-weight: 400;
+      color: var(--muted-card);
+    }
+
+    .card-diagram {
+      margin-top: 22px;
+      height: 236px;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .js-motion .card-diagram {
+      opacity: 0;
+      transition: opacity 420ms ease;
+    }
+
+    .js-motion .project-card.is-in .card-diagram {
+      opacity: 1;
+      transition-delay: 160ms;
+    }
+
+    /* Telemetry / Live Data Band */
+    .card-telemetry {
+      border-top: 1px solid var(--card-rule);
+      padding: 18px 24px 16px;
+      background: rgba(17, 20, 43, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .telemetry-numbers {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .metric-primary {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .metric-big {
+      font-size: 38px;
+      line-height: 40px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-strong);
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--muted-card);
+    }
+
+    .metric-secondary {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .metric-small {
+      font-size: 22px;
+      line-height: 26px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-strong);
+    }
+
+    .metric-small.is-soon {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted-card);
+    }
+
+    .telemetry-spark {
+      width: 100%;
+      height: 52px;
+      background: var(--diag-inner);
+      border: 1px solid var(--card-rule);
+      border-radius: 8px;
+      padding: 6px 10px 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    .telemetry-spark svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .telemetry-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .telemetry-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--muted-footer);
+    }
+
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--white);
+      border-radius: 4px;
+      padding: 4px 8px;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-shipping { background: var(--status-shipping); }
+    .badge-running { background: var(--status-running); }
+    .badge-archived { background: var(--status-archived); }
+
+    /* Card footer */
+    .card-footer {
+      border-top: 1px solid var(--card-rule);
+      padding: 15px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: inherit;
+    }
+
+    .card-footer-text {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .footer-status {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--muted-card);
+      flex-shrink: 0;
+    }
+
+    .footer-oneliner {
+      font-size: 15px;
+      line-height: 21px;
+      color: var(--ink);
+    }
+
+    .footer-arrow {
+      font-size: 22px;
+      line-height: 1;
+      color: var(--muted-footer);
+      flex-shrink: 0;
+      transition: transform 200ms ease, color 200ms ease;
+    }
+
+    .project-card:hover .footer-arrow {
+      transform: translateX(4px);
+      color: var(--accent);
+    }
+
+    /* --- DIAGRAM 1: Artifact Publisher --- */
+    .diag-browser {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .browser-win {
+      flex: 1;
+      background: var(--diag-fill);
+      border: 1px solid var(--diag-line);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .browser-bar {
+      height: 28px;
+      padding: 0 10px;
+      border-bottom: 1px solid var(--diag-line);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .browser-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--diag-line);
+    }
+
+    .browser-pill {
+      flex: 1;
+      height: 18px;
+      background: var(--diag-field);
+      border-radius: 4px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--diag-field-text);
+    }
+
+    .browser-btn {
+      background: var(--ink-strong);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 3px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .browser-page {
+      flex: 1;
+      background: var(--diag-inner);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wire-line {
+      height: 6px;
+      border-radius: 3px;
+      background: var(--diag-field);
+    }
+
+    .browser-link-panel {
+      background: var(--diag-fill);
+      border: 1px solid var(--diag-line);
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .browser-field {
+      flex: 1;
+      height: 24px;
+      background: var(--diag-field);
+      border-radius: 5px;
+    }
+
+    .browser-btn-lg {
+      background: var(--accent);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* --- DIAGRAM 2: Homelab Jarvis --- */
+    .diag-homelab {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .homelab-tile {
+      background: var(--diag-fill);
+      border: 1px solid var(--diag-line);
+      border-radius: 5px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .homelab-tile-head {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .homelab-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--diag-dot);
+      flex-shrink: 0;
+    }
+
+    .homelab-name {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .homelab-sub {
+      font-size: 9px;
+      color: var(--diag-sub);
+      padding-left: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .homelab-wide {
+      grid-column: span 3;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+    }
+
+    /* --- DIAGRAM 3: Training system --- */
+    .diag-training {
+      width: 100%;
+      height: 100%;
+      background: var(--diag-inner);
+      border: 1px solid var(--diag-line);
+      border-radius: 8px;
+      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .training-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--diag-sub);
+    }
+
+    .training-svg {
+      width: 100%;
+      height: 185px;
+      overflow: visible;
+    }
+
+    /* --- DIAGRAM 4: Second brain --- */
+    .diag-brain {
+      width: 100%;
+      height: 100%;
+      background: var(--diag-inner);
+      border: 1px solid var(--diag-line);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .brain-tabs {
+      height: 28px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--rule-footer);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--diag-fill);
+    }
+
+    .brain-brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .brain-nav {
+      display: flex;
+      gap: 10px;
+      font-size: 10px;
+      color: var(--diag-sub);
+    }
+
+    .brain-nav .active {
+      color: var(--accent);
+    }
+
+    .brain-search-wrap {
+      padding: 8px 12px;
+    }
+
+    .brain-search {
+      height: 24px;
+      background: var(--diag-field);
+      border-radius: 6px;
+      padding: 0 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--diag-field-text);
+    }
+
+    .brain-search-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brain-panes {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      padding: 0 12px 6px;
+      min-height: 0;
+    }
+
+    .brain-pane-left {
+      padding-right: 10px;
+      border-right: 1px dashed var(--rule-footer);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .brain-pane-right {
+      padding-left: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .brain-pane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 10px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .brain-note-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--muted-card);
+    }
+
+    .brain-sample-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-strong);
+      margin-top: 2px;
+    }
+
+    .brain-sample-body {
+      font-size: 10px;
+      line-height: 14px;
+      color: var(--muted-card);
+    }
+
+    .brain-status {
+      border-top: 1px solid var(--rule-footer);
+      padding: 5px 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      color: var(--diag-sub);
+      background: var(--diag-fill);
+    }
+
+    /* --- DIAGRAM 5: Kymono --- */
+    .diag-kymono {
+      width: 340px;
+      max-width: 100%;
+      height: 210px;
+      background: var(--diag-inner);
+      border: 1px solid var(--diag-line);
+      border-radius: 14px;
+      box-shadow: 0 8px 18px -10px var(--diag-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .kymono-top {
+      height: 28px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-strong);
+      border-bottom: 1px solid var(--rule-footer);
+    }
+
+    .kymono-tabs {
+      display: flex;
+      justify-content: space-around;
+      padding: 5px 8px;
+      font-size: 9px;
+      color: var(--diag-sub);
+      border-bottom: 1px solid var(--rule-footer);
+    }
+
+    .kymono-grid {
+      flex: 1;
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .kymono-tile {
+      background: var(--diag-fill);
+      border: 1px solid var(--diag-line);
+      border-radius: 5px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kymono-tile-title {
+      font-size: 10px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .kymono-tile-count {
+      font-size: 9px;
+      color: var(--diag-sub);
+    }
+
+    .kymono-bar {
+      height: 24px;
+      border-top: 1px solid var(--diag-line);
+      background: var(--diag-fill);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      color: var(--diag-sub);
+    }
+
+    /* --- DIAGRAM 6: The Kyburz Table --- */
+    .diag-table {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .table-win {
+      flex: 1;
+      background: var(--diag-inner);
+      border: 1px solid var(--diag-line);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .table-bar {
+      height: 28px;
+      padding: 0 10px;
+      background: var(--diag-fill);
+      border-bottom: 1px solid var(--diag-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--diag-sub);
+    }
+
+    .table-bar-brand {
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 11px;
+    }
+
+    .table-content {
+      flex: 1;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .table-recipe {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .table-recipe-title {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--ink-strong);
+    }
+
+    .table-stars {
+      font-size: 10px;
+      color: var(--brain-fill);
+      letter-spacing: 1px;
+    }
+
+    .table-meta-box {
+      background: var(--diag-fill);
+      border: 1px solid var(--diag-line);
+      border-radius: 5px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .table-meta-head {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--diag-sub);
+    }
+
+    .table-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--ink);
+    }
+
+    .table-sidecar {
+      background: var(--diag-fill);
+      border: 1px dashed var(--diag-line);
+      border-radius: 6px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--diag-sub);
+    }
+
+    .table-sidecar-node {
+      color: var(--ink);
+      background: var(--diag-inner);
+      border: 1px solid var(--diag-line);
+      border-radius: 4px;
+      padding: 3px 7px;
+      white-space: nowrap;
+    }
+
+    .table-sidecar-pr {
+      color: var(--white);
+      background: var(--accent);
+      border-radius: 4px;
+      padding: 3px 7px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* --- DIAGRAM 7: Agent system --- */
+    .diag-agents {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .agents-layer {
+      background: var(--diag-fill);
+      border: 1px solid var(--diag-line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .agents-layer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--diag-sub);
+    }
+
+    .agents-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .agents-pill {
+      background: var(--diag-inner);
+      border: 1px solid var(--diag-line);
+      border-radius: 4px;
+      padding: 7px 6px;
+      text-align: center;
+      font-size: 10px;
+      color: var(--ink);
+    }
+
+    .agents-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--diag-sub);
+      letter-spacing: 0.4px;
+    }
+
+    .agents-connector::before,
+    .agents-connector::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      border-top: 1px dashed var(--diag-line);
+    }
+
+    .agents-runtimes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .agents-runtime {
+      background: var(--diag-inner);
+      border: 1px solid var(--diag-line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .agents-runtime-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-strong);
+    }
+
+    .agents-runtime-sub {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--diag-sub);
+    }
+
+    /* --- DIAGRAM 8: k-lab --- */
+    .diag-klab {
+      width: 100%;
+      height: 100%;
+      background: var(--diag-inner);
+      border: 1px solid var(--diag-line);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .klab-head {
+      height: 28px;
+      padding: 0 12px;
+      background: var(--diag-fill);
+      border-bottom: 1px solid var(--diag-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink);
+    }
+
+    .klab-head-branch {
+      color: var(--status-shipping);
+    }
+
+    .klab-grid {
+      flex: 1;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .klab-pkg {
+      background: var(--diag-fill);
+      border: 1px solid var(--diag-line);
+      border-radius: 5px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .klab-pkg-wide {
+      grid-column: span 2;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .klab-path {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent);
+    }
+
+    .klab-desc {
+      font-size: 10px;
+      color: var(--ink);
+    }
+
+    /* --- DIAGRAM 9: ETH Zürich --- */
+    .diag-eth {
+      width: 100%;
+      height: 100%;
+      background: var(--diag-inner);
+      border: 1px solid var(--diag-line);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .eth-head {
+      height: 28px;
+      padding: 0 12px;
+      background: var(--diag-fill);
+      border-bottom: 1px solid var(--diag-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--diag-sub);
+    }
+
+    .eth-list {
+      flex: 1;
+      list-style: none;
+      padding: 6px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .eth-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 0;
+      border-bottom: 1px dashed var(--rule-footer);
+      font-size: 10px;
+      color: var(--ink);
+    }
+
+    .eth-item:last-child {
+      border-bottom: none;
+    }
+
+    .eth-tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--diag-sub);
+      background: var(--diag-fill);
+      border: 1px solid var(--diag-line);
+      border-radius: 3px;
+      padding: 1px 5px;
+      white-space: nowrap;
+    }
+
+    /* All projects toggle button */
+    .all-projects-wrap {
+      margin-top: 56px;
+      margin-bottom: 56px;
+      text-align: center;
+    }
+
+    .all-projects-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 18px;
+      line-height: 27px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      padding: 6px 2px;
+      cursor: pointer;
+    }
+
+    .all-projects-btn::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 100%;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms ease;
+    }
+
+    .all-projects-btn:hover::after,
+    .all-projects-btn:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .all-projects-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .all-projects-btn .arrow {
+      display: inline-block;
+      transition: transform 200ms ease;
+    }
+
+    .all-projects-btn:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    .all-projects-btn[aria-expanded="true"] .arrow {
+      transform: rotate(90deg);
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 100%;
+      border-top: 1px solid var(--rule-footer);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: var(--col-width);
+      height: 100%;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-note {
+      color: var(--muted-card);
+    }
+
+    .footer-email {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1130px) {
+      .topbar-inner,
+      .page-col,
+      .footer-inner {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .topbar-inner,
+      .page-col,
+      .footer-inner {
+        padding: 0 20px;
+      }
+
+      .site-name {
+        font-size: 24px;
+      }
+
+      .topnav {
+        gap: 16px;
+      }
+
+      .nav-link {
+        font-size: 13px;
+      }
+
+      .about {
+        padding-top: 28px;
+        padding-left: 0;
+        font-size: 16px;
+        line-height: 25px;
+      }
+
+      .about-greeting {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .pet-widget {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .pet-btn {
+        width: 208px;
+        height: 208px;
+      }
+
+      .pet-img {
+        width: 200px;
+        height: 200px;
+      }
+
+      .pet-speech::before {
+        left: 24px;
+        top: -5px;
+        transform: rotate(135deg);
+      }
+
+      .pet-speech {
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .section-heading {
+        font-size: 32px;
+        line-height: 38px;
+      }
+
+      .research-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .research-title {
+        font-size: 20px;
+        line-height: 26px;
+      }
+
+      .research-desc {
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .research-symbol {
+        display: none;
+      }
+
+      .projects-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+        row-gap: 24px;
+      }
+
+      .card-body {
+        padding: 20px 18px 16px;
+      }
+
+      .card-diagram {
+        height: 220px;
+        margin-top: 18px;
+      }
+
+      .card-telemetry,
+      .card-footer {
+        padding: 16px 18px;
+      }
+
+      .metric-big {
+        font-size: 32px;
+        line-height: 36px;
+      }
+
+      .footer-oneliner {
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .site-footer {
+        height: auto;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 16px 20px;
+        font-size: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 150ms !important;
+      }
+      .js-motion .project-card,
+      .js-motion .card-diagram {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .js-motion .research-row::before,
+      .js-motion .research-row:last-child::after {
+        transform: scaleX(1) !important;
+      }
+    }
+  
+    .pet-img { -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 52%, transparent 71%); mask-image: radial-gradient(circle at 50% 48%, #000 52%, transparent 71%); }
+    .status-badge[title] { cursor: help; }
+
+    /* Real screenshots in card diagrams */
+    .shot-browser {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--diag-line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--diag-fill);
+      box-shadow: 0 10px 24px -14px var(--diag-shadow);
+    }
+    .shot-browser .browser-bar { flex-shrink: 0; }
+    .shot-browser img {
+      display: block;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      object-fit: cover;
+      object-position: top left;
+    }
+    .card-shots { gap: 14px; }
+    .shot-phone {
+      margin: 0;
+      height: 100%;
+      aspect-ratio: 360 / 783;
+      border: 1px solid var(--diag-line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--diag-inner);
+      box-shadow: 0 10px 24px -14px var(--diag-shadow);
+    }
+    .shot-phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+    .badge-hibernating { background: var(--brain-fill); }
+    .live-dot.is-hibernating { background: var(--brain-fill); box-shadow: none; animation: none; }
+
+    /* All projects overview */
+    .overview[hidden] { display: none; }
+    .overview-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--muted-footer);
+      text-align: center;
+      margin: -24px 0 24px;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 56px;
+    }
+    .ov-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 200ms ease;
+    }
+    a.ov-card:hover, a.ov-card:focus-visible { border-color: var(--card-border-hover); }
+    a.ov-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .ov-thumb {
+      height: 124px;
+      background: var(--diag-fill);
+      border-bottom: 1px solid var(--card-rule);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px 0;
+    }
+    .ov-thumb img {
+      display: block;
+      border: 1px solid var(--diag-line);
+      border-bottom: 0;
+      border-radius: 8px 8px 0 0;
+      object-fit: cover;
+      object-position: top left;
+    }
+    .ov-thumb .ov-wide { width: 100%; height: 110px; }
+    .ov-thumb .ov-phone { width: 74px; height: 110px; border-radius: 12px 12px 0 0; object-position: top; }
+    .ov-thumb svg { width: 100%; height: 96px; margin-bottom: 12px; }
+    .ov-thumb-empty {
+      align-items: center;
+      padding: 0 16px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--diag-thatch);
+      background: repeating-linear-gradient(135deg, var(--diag-fill) 0 10px, var(--diag-inner) 10px 20px);
+    }
+    .ov-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .ov-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .ov-title { font-size: 18px; line-height: 24px; font-weight: 400; color: var(--ink-strong); }
+    .ov-desc { font-size: 14px; line-height: 20px; color: var(--muted-card); flex: 1; }
+    .ov-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-rule);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-footer);
+    }
+    .ov-metric { color: var(--ink); }
+    @media (max-width: 1130px) {
+      .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 800px) {
+      .overview-grid { grid-template-columns: minmax(0, 1fr); }
+      .card-shots { gap: 10px; }
+    }
+  </style>
+</head>
+<body data-mood="<!--@mood-->normal<!--/@-->">
+
+  <!-- 1. Top bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="site-name" id="top">kyburz.dev</a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="https://blog.kyburz.dev/" class="nav-link" target="_blank" rel="noopener noreferrer">Writing</a>
+        <a href="https://github.com/ni3do" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#linkedin" class="nav-link">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-col">
+
+    <!-- 2. About -->
+    <section class="about" aria-label="About Simon">
+      <div class="about-greeting">
+        <div class="pet-widget">
+          <button type="button" class="pet-btn" id="petBtn" aria-label="Tap Simon's little pet to switch its mood" title="Tap to switch mood">
+            <img
+              class="pet-img"
+              id="petImg"
+              src="images/pet-normal.webp"
+              width="320"
+              height="320"
+              alt="Small rounded deep-indigo furry creature companion with big glossy dark purple eyes, rosy lilac cheeks, glowing lilac bulb antenna, friendly open smile and waving paw"
+            >
+          </button>
+          <div class="pet-right">
+            <p class="about-greeting-text">Hi, I'm Simon.</p>
+            <div class="pet-speech-wrap">
+              <div class="pet-speech" id="petSpeech" aria-live="polite">Everything nominal. All systems running.</div>
+              <div class="pet-states" role="group" aria-label="Pet mood states">
+                <button type="button" class="pet-state-dot" data-state="normal" aria-label="Normal state" aria-pressed="true"></button>
+                <button type="button" class="pet-state-dot" data-state="energetic" aria-label="Energetic state" aria-pressed="false"></button>
+                <button type="button" class="pet-state-dot" data-state="sleepy" aria-label="Sleepy state" aria-pressed="false"></button>
+                <button type="button" class="pet-state-dot" data-state="worried" aria-label="Worried state" aria-pressed="false"></button>
+                <span class="pet-state-hint" id="petStateLabel">normal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-copy">
+        <p>I'm a software engineer in the AI Engineering team at Optiver, and I studied computer science at ETH Zürich.</p>
+        <p>When I'm not at my laptop, I'm probably out running or training for my next misogi: one big, slightly crazy challenge a year. This year it was the Swiss Alps 100 km ultramarathon. What should next year's be? <a href="mailto:simon@kyburz.dev?subject=Misogi%20idea%20for%202027" class="about-email-link">Send me an idea <span class="arrow">→</span></a></p>
+        <p>When I am at my laptop, I tinker. Usually that means my homelab, which runs most of what I self-host; my Home Assistant setup and the sensors I build for it; my second brain in Obsidian; or one of the small apps I write for everyday things. Wherever I can, I build, automate and agentify.</p>
+        <p>A lot of it comes back to data. I measure most of what I care about: my sleep and vitals, my training, my home, even what's in my wardrobe. Analysing it is half the fun, and every now and then I actually learn something from it.</p>
+      </div>
+    </section>
+
+    <!-- 3. Research interests -->
+    <section class="research-section" aria-labelledby="research-heading">
+      <h2 class="section-heading" id="research-heading">Research interests</h2>
+      <ul class="research-list">
+        <li class="research-row" data-reveal="research" data-delay="0">
+          <span class="research-title">Experimenting with AI systems</span>
+          <span class="research-desc">how language models behave, and why</span>
+          <span class="research-symbol" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8.5" r="5"/>
+              <circle cx="8.5" cy="14.5" r="5"/>
+              <circle cx="15.5" cy="14.5" r="5"/>
+            </svg>
+          </span>
+        </li>
+        <li class="research-row" data-reveal="research" data-delay="80">
+          <span class="research-title">Context systems</span>
+          <span class="research-desc">researching how to get the right information to a model at the right time</span>
+          <span class="research-symbol" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="1.5"/>
+              <rect x="7" y="7" width="10" height="10" rx="1"/>
+              <circle cx="12" cy="12" r="1.2" fill="currentColor"/>
+            </svg>
+          </span>
+        </li>
+        <li class="research-row" data-reveal="research" data-delay="160">
+          <span class="research-title">Agent self-improvement</span>
+          <span class="research-desc">agents that get better from their own experience</span>
+          <span class="research-symbol" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="14" r="6.5"/>
+              <line x1="12" y1="7.5" x2="12" y2="2.5"/>
+              <polyline points="9 5 12 2.5 15 5"/>
+            </svg>
+          </span>
+        </li>
+        <li class="research-row" data-reveal="research" data-delay="240">
+          <span class="research-title">AI at scale</span>
+          <span class="research-desc">building agentic platforms that support a whole firm</span>
+          <span class="research-symbol" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5.5 8.5 8.5 10.2 8.5 13.8 5.5 15.5 2.5 13.8 2.5 10.2"/>
+              <polygon points="12 8.5 15 10.2 15 13.8 12 15.5 9 13.8 9 10.2"/>
+              <polygon points="18.5 8.5 21.5 10.2 21.5 13.8 18.5 15.5 15.5 13.8 15.5 10.2"/>
+            </svg>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. Selected side projects -->
+    <section class="projects-section" aria-labelledby="projects-heading">
+      <div class="projects-header">
+        <h2 class="section-heading" id="projects-heading">Selected side projects</h2>
+        <div class="live-header-meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>live numbers from my homelab · updated daily</span>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Card 1: Artifact Publisher -->
+        <article class="project-card" id="artifact-publisher" data-reveal="card" data-col="0">
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title">Artifact Publisher</h3>
+              <span class="card-tag">AGENT TOOLING</span>
+            </div>
+            <p class="card-desc">Turns the HTML an agent finished into a share link anyone can open.</p>
+            <div class="card-diagram" aria-label="Screenshot of the Artifact Publisher website">
+              <figure class="shot-browser">
+                <div class="browser-bar">
+                  <div class="browser-dots"><span></span><span></span><span></span></div>
+                  <div class="browser-pill">artifactpublisher.com</div>
+                </div>
+                <img src="images/ap-home.webp" width="1200" height="712" loading="lazy" alt="Artifact Publisher landing page">
+              </figure>
+            </div>
+          </div>
+
+          <div class="card-telemetry">
+            <div class="telemetry-numbers">
+              <div class="metric-primary">
+                <span class="metric-big"><!--@primary artifact-publisher-->187<!--/@--></span>
+                <span class="metric-label">artifacts published</span>
+              </div>
+            </div>
+            <!--@spark artifact-publisher--><div class="telemetry-spark" aria-label="Artifacts published, cumulative, last 14 weeks" title="Artifacts published, cumulative, last 14 weeks">
+              <svg viewBox="0 0 360 40" fill="none">
+                <defs>
+                  <linearGradient id="sparkGrad1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#73DACA" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#73DACA" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="10" x2="360" y2="10" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
+                <line x1="0" y1="32" x2="360" y2="32" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
+                <path d="M4 35 L31 34 L58 34 L85 34 L112 33 L139 31 L166 14 L192 11 L219 9 L246 8 L273 8 L300 7 L327 6 L354 6 L354 38 L4 38 Z" fill="url(#sparkGrad1)"/>
+                <path class="spark-path" d="M4 35 L31 34 L58 34 L85 34 L112 33 L139 31 L166 14 L192 11 L219 9 L246 8 L273 8 L300 7 L327 6 L354 6" stroke="#73DACA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="354" cy="6" r="3" fill="#73DACA"/>
+              </svg>
+            </div><!--/@-->
+            <!--@meta artifact-publisher--><div class="telemetry-meta">
+              <span class="telemetry-live"><span class="live-dot" aria-hidden="true"></span> updated daily</span>
+              <span class="status-badge badge-shipping" title="Shipping: commits in the last 14 days. Driven by commits to the artifact-publisher repo; last on 5 Dec." tabindex="0">SHIPPING</span>
+            </div><!--/@-->
+          </div>
+
+          <a href="https://artifactpublisher.com" class="card-footer" target="_blank" rel="noopener noreferrer">
+            <!--@footer artifact-publisher--><span class="card-footer-text">
+              <span class="footer-status">SHIPPING</span>
+              <span class="footer-oneliner">Actively working on it, hopefully making it better</span>
+            </span><!--/@-->
+            <span class="footer-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Card 2: Homelab "Jarvis" -->
+        <article class="project-card" id="homelab" data-reveal="card" data-col="1">
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title">Homelab “Jarvis”</h3>
+              <span class="card-tag">K3S · ARGO CD</span>
+            </div>
+            <p class="card-desc">Single-node k3s cluster, deployed with Argo CD; Plex included.</p>
+            <div class="card-diagram" aria-label="Schematic of Homelab Jarvis self-hosted apps declared in Git">
+              <div class="diag-homelab">
+                <div class="homelab-tile">
+                  <div class="homelab-tile-head"><span class="homelab-dot"></span><span class="homelab-name">Plex</span></div>
+                  <div class="homelab-sub">media server</div>
+                </div>
+                <div class="homelab-tile">
+                  <div class="homelab-tile-head"><span class="homelab-dot"></span><span class="homelab-name">Authentik</span></div>
+                  <div class="homelab-sub">sign-in</div>
+                </div>
+                <div class="homelab-tile">
+                  <div class="homelab-tile-head"><span class="homelab-dot"></span><span class="homelab-name">Navidrome</span></div>
+                  <div class="homelab-sub">music</div>
+                </div>
+                <div class="homelab-tile">
+                  <div class="homelab-tile-head"><span class="homelab-dot"></span><span class="homelab-name">Calibre-Web</span></div>
+                  <div class="homelab-sub">books</div>
+                </div>
+                <div class="homelab-tile">
+                  <div class="homelab-tile-head"><span class="homelab-dot"></span><span class="homelab-name">Wealthfolio</span></div>
+                  <div class="homelab-sub">portfolio</div>
+                </div>
+                <div class="homelab-tile">
+                  <div class="homelab-tile-head"><span class="homelab-dot"></span><span class="homelab-name">OpenAthlete</span></div>
+                  <div class="homelab-sub">training</div>
+                </div>
+                <div class="homelab-tile">
+                  <div class="homelab-tile-head"><span class="homelab-dot"></span><span class="homelab-name">Hermes</span></div>
+                  <div class="homelab-sub">agents</div>
+                </div>
+                <div class="homelab-tile">
+                  <div class="homelab-tile-head"><span class="homelab-dot"></span><span class="homelab-name">Tautulli</span></div>
+                  <div class="homelab-sub">Plex stats</div>
+                </div>
+                <div class="homelab-tile" style="border-style: dashed; background: var(--diag-inner);">
+                  <div class="homelab-tile-head"><span class="homelab-dot"></span><span class="homelab-name">Argo CD</span></div>
+                  <div class="homelab-sub"><!--@apps-tile homelab-->31 apps in Git<!--/@--></div>
+                </div>
+                <div class="homelab-tile homelab-wide">
+                  <div>
+                    <div class="homelab-name">Commits per week</div>
+                    <div class="homelab-sub" style="padding-left:0;"><!--@commits-note homelab-->last 8 weeks · Plex hours soon<!--/@--></div>
+                  </div>
+                  <!--@commit-bars homelab--><svg viewBox="0 0 112 24" width="112" height="24" fill="none" aria-hidden="true">
+                    <rect x="2" y="20" width="8" height="2" rx="1.5" fill="#9ECE6A"/>
+                    <rect x="16" y="18" width="8" height="4" rx="1.5" fill="#9ECE6A"/>
+                    <rect x="30" y="20" width="8" height="2" rx="1.5" fill="#9ECE6A"/>
+                    <rect x="44" y="19" width="8" height="3" rx="1.5" fill="#9ECE6A"/>
+                    <rect x="58" y="20" width="8" height="2" rx="1.5" fill="#9ECE6A"/>
+                    <rect x="72" y="17" width="8" height="5" rx="1.5" fill="#9ECE6A"/>
+                    <rect x="86" y="3" width="8" height="19" rx="1.5" fill="#9ECE6A"/>
+                    <rect x="100" y="8" width="8" height="14" rx="1.5" fill="#73DACA"/>
+                  </svg><!--/@-->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-telemetry">
+            <div class="telemetry-numbers">
+              <div class="metric-primary">
+                <span class="metric-big"><!--@primary homelab-->31<!--/@--></span>
+                <span class="metric-label">self-hosted apps declared in git</span>
+              </div>
+              <!--@secondary homelab--><div class="metric-secondary">
+                <span class="metric-small is-soon">soon</span>
+                <span class="metric-label">plex hours</span>
+              </div><!--/@-->
+            </div>
+            <!--@spark homelab--><div class="telemetry-spark" aria-label="Commits to the homelab per week, last 14 weeks" title="Commits to the homelab per week, last 14 weeks">
+              <svg viewBox="0 0 360 40" fill="none">
+                <defs>
+                  <linearGradient id="sparkGrad2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#9ECE6A" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#9ECE6A" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="12" x2="360" y2="12" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
+                <line x1="0" y1="32" x2="360" y2="32" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
+                <path d="M4 35 L31 30 L58 34 L85 35 L112 35 L139 35 L166 35 L192 34 L219 35 L246 34 L273 35 L300 33 L327 6 L354 20 L354 38 L4 38 Z" fill="url(#sparkGrad2)"/>
+                <path class="spark-path" d="M4 35 L31 30 L58 34 L85 35 L112 35 L139 35 L166 35 L192 34 L219 35 L246 34 L273 35 L300 33 L327 6 L354 20" stroke="#9ECE6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="354" cy="20" r="3" fill="#9ECE6A"/>
+              </svg>
+            </div><!--/@-->
+            <!--@meta homelab--><div class="telemetry-meta">
+              <span class="telemetry-live"><span class="live-dot is-running" aria-hidden="true"></span> updated daily</span>
+              <span class="status-badge badge-running" title="Running: in use, or changed within the last 90 days. Driven by use: the apps it runs. Live service checks come later." tabindex="0">RUNNING</span>
+            </div><!--/@-->
+          </div>
+
+          <a href="#homelab" class="card-footer">
+            <!--@footer homelab--><span class="card-footer-text">
+              <span class="footer-status">RUNNING</span>
+              <span class="footer-oneliner">Works. Not touching it.</span>
+            </span><!--/@-->
+            <span class="footer-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Card 3: Training system -->
+        <article class="project-card" id="training" data-reveal="card" data-col="0">
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title">Training system</h3>
+              <span class="card-tag">DATA · ML</span>
+            </div>
+            <p class="card-desc">Dashboards and tools that make sense of what my watches record.</p>
+            <div class="card-diagram" aria-label="Weekly training hours chart for the last 30 days">
+              <div class="diag-training">
+                <div class="training-head">
+                  <span>Weekly hours</span>
+                  <span>Last 4 weeks</span>
+                </div>
+                <svg class="training-svg" viewBox="0 0 420 180" fill="none">
+                  <line x1="12" y1="24" x2="386" y2="24" stroke="#2E3866" stroke-dasharray="4 4" stroke-width="1"/>
+                  <line x1="12" y1="84" x2="386" y2="84" stroke="#2E3866" stroke-dasharray="4 4" stroke-width="1"/>
+                  <line x1="12" y1="144" x2="386" y2="144" stroke="#2E3866" stroke-dasharray="4 4" stroke-width="1"/>
+                  <!--@training-bars training--><text x="394" y="28" font-family="Gelasio, serif" font-size="10" fill="#ADBAFF">4h</text>
+                  <text x="394" y="88" font-family="Gelasio, serif" font-size="10" fill="#ADBAFF">2h</text>
+                  <text x="394" y="148" font-family="Gelasio, serif" font-size="10" fill="#ADBAFF">0h</text>
+                  <!-- Weekly bars summing to 10.4 h -->
+                  <rect x="38" y="42" width="52" height="102" rx="5" fill="#2E3E73" stroke="#7AA2F7" stroke-width="1"/>
+                  <rect x="128" y="108" width="52" height="36" rx="5" fill="#2E3E73" stroke="#7AA2F7" stroke-width="1"/>
+                  <rect x="218" y="102" width="52" height="42" rx="5" fill="#2E3E73" stroke="#C77DFF" stroke-width="1.2"/>
+                  <rect x="308" y="60" width="52" height="84" rx="5" fill="#2E3E73" stroke="#9ECE6A" stroke-width="1.2"/>
+                  <text x="64" y="166" text-anchor="middle" font-family="Arimo, sans-serif" font-size="10" fill="#ADBAFF">15 Nov</text>
+                  <text x="154" y="166" text-anchor="middle" font-family="Arimo, sans-serif" font-size="10" fill="#ADBAFF">22 Nov</text>
+                  <text x="244" y="166" text-anchor="middle" font-family="Arimo, sans-serif" font-size="10" fill="#ADBAFF">29 Nov</text>
+                  <text x="334" y="166" text-anchor="middle" font-family="Arimo, sans-serif" font-size="10" fill="#ADBAFF">6 Dec</text><!--/@-->
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-telemetry">
+            <div class="telemetry-numbers">
+              <div class="metric-primary">
+                <span class="metric-big"><!--@primary training-->10.4 h<!--/@--></span>
+                <span class="metric-label">training · last 30 days</span>
+              </div>
+            </div>
+            <!--@spark training--><div class="telemetry-spark" aria-label="Training hours per week, last 14 weeks" title="Training hours per week, last 14 weeks">
+              <svg viewBox="0 0 360 40" fill="none">
+                <defs>
+                  <linearGradient id="sparkGrad3" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#9ECE6A" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#9ECE6A" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="12" x2="360" y2="12" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
+                <line x1="0" y1="32" x2="360" y2="32" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
+                <path d="M4 25 L31 31 L58 10 L85 8 L112 35 L139 33 L166 20 L192 35 L219 6 L246 27 L273 20 L300 30 L327 29 L354 23 L354 38 L4 38 Z" fill="url(#sparkGrad3)"/>
+                <path class="spark-path" d="M4 25 L31 31 L58 10 L85 8 L112 35 L139 33 L166 20 L192 35 L219 6 L246 27 L273 20 L300 30 L327 29 L354 23" stroke="#9ECE6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="354" cy="23" r="3" fill="#9ECE6A"/>
+              </svg>
+            </div><!--/@-->
+            <!--@meta training--><div class="telemetry-meta">
+              <span class="telemetry-live"><span class="live-dot is-running" aria-hidden="true"></span> updated daily</span>
+              <span class="status-badge badge-running" title="Running: in use, or changed within the last 90 days. Driven by use: 10.4 h of training logged in the last 30 days." tabindex="0">RUNNING</span>
+            </div><!--/@-->
+          </div>
+
+          <a href="#training" class="card-footer">
+            <!--@footer training--><span class="card-footer-text">
+              <span class="footer-status">RUNNING</span>
+              <span class="footer-oneliner">Works. Not touching it.</span>
+            </span><!--/@-->
+            <span class="footer-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Card 4: Second brain -->
+        <article class="project-card" id="second-brain" data-reveal="card" data-col="1">
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title">Second brain</h3>
+              <span class="card-tag">OBSIDIAN · LLM</span>
+            </div>
+            <p class="card-desc">An LLM-maintained wiki in Obsidian that agents ingest, query and lint.</p>
+            <div class="card-diagram" aria-label="Schematic of Second brain Obsidian wiki search and note panel">
+              <div class="diag-brain">
+                <div class="brain-tabs">
+                  <div class="brain-brand">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="obsGrad" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#7AA2F7"/>
+                          <stop offset="100%" stop-color="#C77DFF"/>
+                        </linearGradient>
+                      </defs>
+                      <polygon points="8,1 14,5 12,14 4,14 2,5" fill="url(#obsGrad)" stroke="#F0F2FF" stroke-width="1"/>
+                    </svg>
+                    <span>Second brain</span>
+                  </div>
+                  <div class="brain-nav">
+                    <span class="active">Search</span>
+                    <span>Inbox</span>
+                    <span>Lint</span>
+                  </div>
+                </div>
+                <div class="brain-search-wrap">
+                  <div class="brain-search">
+                    <span class="brain-search-left">
+                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#ADBAFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"/>
+                        <line x1="20" y1="20" x2="16.5" y2="16.5"/>
+                      </svg>
+                      <span><!--@brain-search second-brain-->Search 389 wiki pages…<!--/@--></span>
+                    </span>
+                    <span>⌘K</span>
+                  </div>
+                </div>
+                <div class="brain-panes">
+                  <div class="brain-pane-left">
+                    <div class="brain-pane-head">
+                      <span>Recent pages</span>
+                    </div>
+                    <ul class="brain-note-list">
+                      <li>Misogi training plan</li>
+                      <li>Homelab network topology</li>
+                      <li>Obsidian vault maintenance</li>
+                      <li>Coffee brew log</li>
+                    </ul>
+                  </div>
+                  <div class="brain-pane-right">
+                    <div class="brain-pane-head">
+                      <span>Details</span>
+                    </div>
+                    <div class="brain-sample-title">Wiki page</div>
+                    <div class="brain-sample-body">Ingested, linked and linted automatically by agents.</div>
+                  </div>
+                </div>
+                <div class="brain-status">
+                  <span><!--@brain-line second-brain-->389 wiki pages · +72 in 30 days<!--/@--></span>
+                  <span>Index: healthy</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-telemetry">
+            <div class="telemetry-numbers">
+              <div class="metric-primary">
+                <span class="metric-big"><!--@primary second-brain-->389<!--/@--></span>
+                <span class="metric-label">wiki pages</span>
+              </div>
+              <!--@secondary second-brain--><div class="metric-secondary">
+                <span class="metric-small">+72</span>
+                <span class="metric-label">in 30 days</span>
+              </div><!--/@-->
+            </div>
+            <!--@spark second-brain--><div class="telemetry-spark" aria-label="Wiki pages, last 14 weeks" title="Wiki pages, last 14 weeks">
+              <svg viewBox="0 0 360 40" fill="none">
+                <defs>
+                  <linearGradient id="sparkGrad4" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#9ECE6A" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#9ECE6A" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="12" x2="360" y2="12" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
+                <line x1="0" y1="32" x2="360" y2="32" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
+                <path d="M4 35 L31 34 L58 33 L85 32 L112 32 L139 31 L166 28 L192 26 L219 21 L246 21 L273 21 L300 13 L327 10 L354 6 L354 38 L4 38 Z" fill="url(#sparkGrad4)"/>
+                <path class="spark-path" d="M4 35 L31 34 L58 33 L85 32 L112 32 L139 31 L166 28 L192 26 L219 21 L246 21 L273 21 L300 13 L327 10 L354 6" stroke="#9ECE6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="354" cy="6" r="3" fill="#9ECE6A"/>
+              </svg>
+            </div><!--/@-->
+            <!--@meta second-brain--><div class="telemetry-meta">
+              <span class="telemetry-live"><span class="live-dot is-running" aria-hidden="true"></span> updated daily</span>
+              <span class="status-badge badge-running" title="Running: in use, or changed within the last 90 days. Driven by use: 72 pages added in the last 30 days." tabindex="0">RUNNING</span>
+            </div><!--/@-->
+          </div>
+
+          <a href="#second-brain" class="card-footer">
+            <!--@footer second-brain--><span class="card-footer-text">
+              <span class="footer-status">RUNNING</span>
+              <span class="footer-oneliner">Works. Not touching it.</span>
+            </span><!--/@-->
+            <span class="footer-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Card 5: Kymono -->
+        <article class="project-card" id="kymono" data-reveal="card" data-col="0">
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title">Kymono</h3>
+              <span class="card-tag">IPHONE APP</span>
+            </div>
+            <p class="card-desc">My companion app: voice notes, reading and a digital wardrobe, all feeding my second brain.</p>
+            <div class="card-diagram card-shots" aria-label="Kymono screens with fictional preview data">
+              <figure class="shot-phone"><img src="images/kymono-captures.webp" width="360" height="783" loading="lazy" alt="Kymono Captures: voice notes and saved reading as cards"></figure>
+              <figure class="shot-phone"><img src="images/kymono-wardrobe.webp" width="360" height="783" loading="lazy" alt="Kymono Wardrobe Today: a proposed outfit"></figure>
+              <figure class="shot-phone"><img src="images/kymono-clothes.webp" width="360" height="783" loading="lazy" alt="Kymono Clothes: an image grid of wardrobe items"></figure>
+            </div>
+          </div>
+
+          <div class="card-telemetry">
+            <div class="telemetry-numbers">
+              <div class="metric-primary">
+                <span class="metric-big"><!--@primary kymono-->26<!--/@--></span>
+                <span class="metric-label">wardrobe items tracked</span>
+              </div>
+              <!--@secondary kymono--><div class="metric-secondary">
+                <span class="metric-small">34</span>
+                <span class="metric-label">voice notes</span>
+              </div><!--/@-->
+            </div>
+            <!--@spark kymono--><div class="telemetry-spark" aria-label="Wardrobe items tracked, last 14 weeks" title="Wardrobe items tracked, last 14 weeks">
+              <svg viewBox="0 0 360 40" fill="none">
+                <defs>
+                  <linearGradient id="sparkGrad5" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#73DACA" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#73DACA" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="12" x2="360" y2="12" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
+                <line x1="0" y1="32" x2="360" y2="32" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>
+                <path d="M4 35 L31 35 L58 35 L85 35 L112 35 L139 35 L166 35 L192 35 L219 35 L246 35 L273 35 L300 6 L327 6 L354 6 L354 38 L4 38 Z" fill="url(#sparkGrad5)"/>
+                <path class="spark-path" d="M4 35 L31 35 L58 35 L85 35 L112 35 L139 35 L166 35 L192 35 L219 35 L246 35 L273 35 L300 6 L327 6 L354 6" stroke="#73DACA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="354" cy="6" r="3" fill="#73DACA"/>
+              </svg>
+            </div><!--/@-->
+            <!--@meta kymono--><div class="telemetry-meta">
+              <span class="telemetry-live"><span class="live-dot" aria-hidden="true"></span> updated daily</span>
+              <span class="status-badge badge-shipping" title="Shipping: commits in the last 14 days. Driven by commits to Kymono in k-lab; last on 5 Dec." tabindex="0">SHIPPING</span>
+            </div><!--/@-->
+          </div>
+
+          <a href="#kymono" class="card-footer">
+            <!--@footer kymono--><span class="card-footer-text">
+              <span class="footer-status">SHIPPING</span>
+              <span class="footer-oneliner">Actively working on it, hopefully making it better</span>
+            </span><!--/@-->
+            <span class="footer-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+      </div>
+
+      <!-- All projects: compact overview, rendered from projects.json + stats.json -->
+      <div class="all-projects-wrap">
+        <button type="button" class="all-projects-btn" id="allProjectsBtn" aria-expanded="false" aria-controls="all-projects">
+          <span>All projects</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="overview" id="all-projects" hidden>
+        <p class="overview-note"><!--@overview-note-->Every project, newest activity first. Statuses update daily.<!--/@--></p>
+        <div class="overview-grid">
+<!--@overview--><!--/@-->
+        </div>
+    </section>
+
+  </main>
+
+  <!-- 5. Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-note"><!--@footer-note-->numbers from my homelab, updated daily<!--/@--></span>
+      <a href="mailto:simon@kyburz.dev" class="footer-email">simon@kyburz.dev</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Illustrated companion pet (4 mood poses)
+      const petStates = [
+        {
+          id: 'normal',
+          label: 'normal',
+          line: 'Everything nominal. All systems running.',
+          src: 'images/pet-normal.webp',
+          alt: 'Small rounded deep-indigo furry creature companion with big glossy dark purple eyes, rosy lilac cheeks, glowing lilac bulb antenna, friendly open smile and waving paw'
+        },
+        {
+          id: 'energetic',
+          label: 'energetic',
+          line: "Big week. I'm tired just watching.",
+          src: 'images/pet-energetic.webp',
+          alt: 'Exact same small rounded deep-indigo purple furry creature companion with big glossy dark purple eyes, rosy lilac cheeks and glowing lilac bulb antenna, mid-jump with both arms raised high, big excited grin, subtle motion lines around it, same painterly 3D rendering style and soft lighting, on a plain solid dark navy #11142B background, no other animals, no people, no scenery'
+        },
+        {
+          id: 'sleepy',
+          label: 'sleepy',
+          line: 'Zzz. Quiet week.',
+          src: 'images/pet-sleepy.webp',
+          alt: 'Exact same small rounded deep-indigo purple furry creature companion curled up and slumped peacefully with eyes closed, small floating zzz letters nearby, antenna bulb light dimmed and drooping slightly, same painterly 3D rendering style and soft lighting, on a plain solid dark navy #11142B background, no other animals, no people, no scenery'
+        },
+        {
+          id: 'worried',
+          label: 'worried',
+          line: "Something in the homelab is down. Don't tell him.",
+          src: 'images/pet-worried.webp',
+          alt: 'Exact same small rounded deep-indigo purple furry creature companion with both fuzzy hands pressed on its cheeks, eyebrows raised high in worry, wide nervous eyes, antenna bulb light glowing bright red in alert, same painterly 3D rendering style and soft lighting, on a plain solid dark navy #11142B background, no other animals, no people, no scenery'
+        }
+      ];
+
+      let currentPetIndex = 0;
+      const petBtn = document.getElementById('petBtn');
+      const petImg = document.getElementById('petImg');
+      const petSpeech = document.getElementById('petSpeech');
+      const petStateLabel = document.getElementById('petStateLabel');
+      const petDots = document.querySelectorAll('.pet-state-dot');
+
+      function renderPet(index) {
+        currentPetIndex = (index + petStates.length) % petStates.length;
+        const state = petStates[currentPetIndex];
+        if (petImg) {
+          petImg.src = state.src;
+          petImg.alt = state.alt;
+          petImg.classList.toggle('is-energetic', state.id === 'energetic');
+        }
+        if (petSpeech) petSpeech.textContent = state.line;
+        if (petStateLabel) petStateLabel.textContent = state.label;
+        petDots.forEach((dot, i) => {
+          dot.setAttribute('aria-pressed', i === currentPetIndex ? 'true' : 'false');
+        });
+      }
+
+      const initialMood = document.body.dataset.mood || 'normal';
+      renderPet(Math.max(0, petStates.findIndex((s) => s.id === initialMood)));
+
+      if (petBtn) {
+        petBtn.addEventListener('click', () => {
+          renderPet(currentPetIndex + 1);
+        });
+      }
+
+      petDots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+          renderPet(i);
+        });
+      });
+
+      // All projects overview
+      const allProjectsBtn = document.getElementById('allProjectsBtn');
+      const overview = document.getElementById('all-projects');
+      if (allProjectsBtn && overview) {
+        const setOpen = (open) => {
+          allProjectsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          overview.hidden = !open;
+        };
+        allProjectsBtn.addEventListener('click', () => {
+          const open = allProjectsBtn.getAttribute('aria-expanded') !== 'true';
+          setOpen(open);
+          if (open) history.replaceState(null, '', '#all-projects');
+        });
+        if (location.hash === '#all-projects') setOpen(true);
+      }
+
+      // Scroll animations
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) return;
+
+      document.documentElement.classList.add('js-motion');
+
+      const sparkPaths = document.querySelectorAll('.spark-path');
+      sparkPaths.forEach((el) => {
+        if (typeof el.getTotalLength === 'function') {
+          const l = el.getTotalLength();
+          el.style.strokeDasharray = `${l}`;
+          el.style.strokeDashoffset = `${l}`;
+        }
+      });
+
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const type = el.getAttribute('data-reveal');
+            if (type === 'research') {
+              const delay = Number(el.getAttribute('data-delay') || 0);
+              setTimeout(() => el.classList.add('is-in'), delay);
+            } else if (type === 'card') {
+              const col = Number(el.getAttribute('data-col') || 0);
+              setTimeout(() => {
+                el.classList.add('is-in');
+                const spark = el.querySelector('.spark-path');
+                if (spark) {
+                  setTimeout(() => {
+                    spark.style.transition = 'stroke-dashoffset 650ms ease-out';
+                    spark.style.strokeDashoffset = '0';
+                  }, 200);
+                }
+              }, col * 90);
+            }
+            io.unobserve(el);
+          });
+        }, { threshold: 0.1 });
+
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-in'));
+        sparkPaths.forEach((el) => { el.style.strokeDashoffset = '0'; });
+      }
+    })();
+  </script>
+</body>
+</html>
