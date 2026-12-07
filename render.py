@@ -18,7 +18,6 @@ import argparse
 import datetime as dt
 import html
 import json
-import math
 import re
 import shutil
 from pathlib import Path
@@ -161,26 +160,6 @@ def mini_bars(values: list, width: int = 112, height: int = 24, gap: int = 6,
     return "".join(out)
 
 
-def training_bars(history: list, weeks: list[str], today: dt.date) -> str:
-    vals = [(v or 0) for v in history[-4:]]
-    labels = [fmt_day(w, today) or "" for w in weeks[-4:]]
-    top = max(4, math.ceil(max(vals + [0]) / 2) * 2)
-    strokes = ["#7AA2F7", "#7AA2F7", "#C77DFF", "#9ECE6A"]
-    out = [f'<text x="394" y="25" font-family="Gelasio, serif" font-size="14" fill="#ADBAFF">{fmt_num(top)}h</text>',
-           f'<text x="394" y="110" font-family="Gelasio, serif" font-size="14" fill="#ADBAFF">{fmt_num(top / 2)}h</text>',
-           '<text x="394" y="195" font-family="Gelasio, serif" font-size="14" fill="#ADBAFF">0h</text>']
-    for i, v in enumerate(vals):
-        h = max(2, round(v / top * 170))
-        x = 38 + i * 90
-        sw = "1.2" if i >= 2 else "1"
-        out.append(f'<rect x="{x}" y="{190 - h}" width="52" height="{h}" rx="5" fill="#2E3E73" '
-                   f'stroke="{strokes[i]}" stroke-width="{sw}">{point_title(v, i, labels, " h")}</rect>')
-    for i, label in enumerate(labels):
-        out.append(f'<text x="{64 + i * 90}" y="216" text-anchor="middle" font-family="Arimo, sans-serif" '
-                   f'font-size="14" fill="#ADBAFF">{esc(label)}</text>')
-    return "\n                  ".join(out)
-
-
 # ----------------------------------------------------------------- context
 
 
@@ -257,10 +236,6 @@ class Page:
                 f'{esc(value)}</span>\n                <span class="metric-label">{esc(label)}</span>\n'
                 '              </div>')
 
-    def week_in_progress(self) -> bool:
-        weeks = self.stats.get("weeks") or []
-        return bool(weeks) and weeks[-1] != self.stats["generated_at"][:10]
-
     def plex_weeks(self) -> list:
         values = self.proj("homelab").get("plex_hours_weekly") or []
         return values[:-1] if values and values[-1] is None else values
@@ -275,8 +250,6 @@ class Page:
             values = self.plex_weeks()
             if not any(value is not None for value in values):
                 return '<div class="telemetry-spark"><span class="telemetry-live">Plex history unavailable</span></div>'
-        if pid == "training" and self.week_in_progress():
-            values = values[:-1]  # a half-finished week reads like a drop
         color = STATUS[self.status(pid)]["color"]
         unit = " h" if pid in ("homelab", "training") else ""
         graph = spark_svg(values, color, pid, self.chart_weeks(len(values)), unit)
@@ -374,7 +347,6 @@ class Page:
 
     def render(self, template: str) -> str:
         p = self.proj
-        weeks = self.stats.get("weeks") or []
 
         def sub(match):
             kind, arg, old = match.group(1), match.group(2), match.group(3)
@@ -399,11 +371,6 @@ class Page:
                                  labels=self.chart_weeks(len(history))[-8:], unit=" h")
                 return ('<div role="img" aria-label="Plex watch hours per week, last 8 completed weeks">'
                         f'{bars}</div>')
-            if kind == "training-bars":
-                hist, wk = p("training").get("history") or [0] * 4, weeks or [""] * 4
-                if self.week_in_progress():
-                    hist, wk = hist[:-1], wk[:-1]
-                return training_bars(hist, wk, self.today)
             if kind == "overview":
                 return self.overview_cards()
             if kind == "overview-note":

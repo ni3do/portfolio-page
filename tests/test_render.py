@@ -105,6 +105,11 @@ class Render(unittest.TestCase):
         self.assertNotIn("start_date", json.dumps(STATS["projects"]["training"]))
         self.assertNotRegex(json.dumps(STATS["projects"]["training"]), r"\d{4}-\d{2}-\d{2}")
 
+    def test_training_appears_only_in_all_projects(self):
+        out = page()
+        self.assertNotIn('id="training"', out)
+        self.assertIn('id="ov-training"', out)
+
     def test_build_writes_site(self):
         with tempfile.TemporaryDirectory() as tmp:
             render.build(ROOT / "data" / "stats.json", Path(tmp) / "dist")
