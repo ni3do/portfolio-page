@@ -24,8 +24,9 @@ Jarvis CronJob (daily, k-lab: apps/kyburz-home)
   descriptions, links and screenshots for the **All projects** overview.
 - `data/stats.json` is a real snapshot. It seeds the collector's history and
   is what you preview locally.
-- `site/images/` holds the mascot moods and app screenshots. App screenshots
-  come from each app's design prototypes and only show fictional data.
+- `site/images/` holds the mascot moods and app screenshots. The Second Brain
+  image is a screenshot of Obsidian Graph View with note labels hidden.
+  The other app screenshots use fictional data.
 
 ## Statuses
 

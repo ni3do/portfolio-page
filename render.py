@@ -41,6 +41,12 @@ STATUS = {
                  "rule": "Archived: finished, or no changes for more than 180 days."},
 }
 STATUS_ORDER = ["shipping", "running", "hibernating", "archived"]
+PET_LINES = {
+    "normal": "Everything nominal. All systems running.",
+    "energetic": "Big week. I'm tired just watching.",
+    "sleepy": "Zzz. Quiet week.",
+    "worried": "Something in the homelab needs a look.",
+}
 DASH = "–"
 MARKER = re.compile(r"<!--@([\w-]+)(?: ([\w-]+))?-->(.*?)<!--/@-->", re.S)
 
@@ -71,15 +77,15 @@ def fmt_day(iso: str | None, today: dt.date) -> str | None:
 
 
 def spark_svg(values: list, color: str, uid: str) -> str:
-    """The 360×40 sparkline used on every card. None values leave gaps."""
+    """Render the trend chart, leaving gaps where a value is missing."""
     n = len(values)
     real = [v for v in values if v is not None]
-    lines = ['<svg viewBox="0 0 360 40" fill="none">',
+    lines = ['<svg viewBox="0 0 360 104" fill="none">',
              f'<defs><linearGradient id="spark-{uid}" x1="0" y1="0" x2="0" y2="1">'
              f'<stop offset="0%" stop-color="{color}" stop-opacity="0.28"/>'
              f'<stop offset="100%" stop-color="{color}" stop-opacity="0"/></linearGradient></defs>',
-             '<line x1="0" y1="10" x2="360" y2="10" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>',
-             '<line x1="0" y1="32" x2="360" y2="32" stroke="#2E3866" stroke-dasharray="3 3" stroke-width="1"/>']
+             *[f'<line x1="0" y1="{y}" x2="360" y2="{y}" stroke="#2E3866" '
+               'stroke-dasharray="3 3" stroke-width="1"/>' for y in (16, 52, 88)]]
     if not real or n < 2:
         lines.append("</svg>")
         return "".join(lines)
@@ -88,7 +94,7 @@ def spark_svg(values: list, color: str, uid: str) -> str:
 
     def xy(i, v):
         x = 4 + i * 350 / (n - 1)
-        y = 20.5 if span == 0 else 35 - (v - lo) / span * 29
+        y = 52 if span == 0 else 88 - (v - lo) / span * 72
         return round(x), round(y)
 
     runs, cur = [], []
@@ -105,7 +111,7 @@ def spark_svg(values: list, color: str, uid: str) -> str:
                     for run in runs)
     last = runs[-1]
     if len(last) > 1:
-        area = "M" + " L".join(f"{x} {y}" for x, y in last) + f" L{last[-1][0]} 38 L{last[0][0]} 38 Z"
+        area = "M" + " L".join(f"{x} {y}" for x, y in last) + f" L{last[-1][0]} 100 L{last[0][0]} 100 Z"
         lines.append(f'<path d="{area}" fill="url(#spark-{uid})"/>')
     lines.append(f'<path class="spark-path" d="{path}" stroke="{color}" stroke-width="1.8" '
                  'stroke-linecap="round" stroke-linejoin="round"/>')
@@ -115,12 +121,14 @@ def spark_svg(values: list, color: str, uid: str) -> str:
 
 
 def mini_bars(values: list, width: int = 112, height: int = 24, gap: int = 6,
-              color: str = "#9ECE6A", last_color: str = "#73DACA") -> str:
+              color: str = "#9ECE6A", last_color: str = "#73DACA", skip_missing: bool = False) -> str:
     n = len(values)
     bar = (width - gap * (n - 1) - 4) / n
     top = max([v or 0 for v in values] + [1])
     out = [f'<svg viewBox="0 0 {width} {height}" width="{width}" height="{height}" fill="none" aria-hidden="true">']
     for i, v in enumerate(values):
+        if v is None and skip_missing:
+            continue
         h = max(2, round((v or 0) / top * (height - 5)))
         x = 2 + i * (bar + gap)
         fill = last_color if i == n - 1 else color
@@ -134,18 +142,18 @@ def training_bars(history: list, weeks: list[str], today: dt.date) -> str:
     labels = [fmt_day(w, today) for w in weeks[-4:]]
     top = max(4, math.ceil(max(vals + [0]) / 2) * 2)
     strokes = ["#7AA2F7", "#7AA2F7", "#C77DFF", "#9ECE6A"]
-    out = [f'<text x="394" y="28" font-family="Gelasio, serif" font-size="10" fill="#ADBAFF">{fmt_num(top)}h</text>',
-           f'<text x="394" y="88" font-family="Gelasio, serif" font-size="10" fill="#ADBAFF">{fmt_num(top / 2)}h</text>',
-           '<text x="394" y="148" font-family="Gelasio, serif" font-size="10" fill="#ADBAFF">0h</text>']
+    out = [f'<text x="394" y="25" font-family="Gelasio, serif" font-size="14" fill="#ADBAFF">{fmt_num(top)}h</text>',
+           f'<text x="394" y="110" font-family="Gelasio, serif" font-size="14" fill="#ADBAFF">{fmt_num(top / 2)}h</text>',
+           '<text x="394" y="195" font-family="Gelasio, serif" font-size="14" fill="#ADBAFF">0h</text>']
     for i, v in enumerate(vals):
-        h = max(2, round(v / top * 120))
+        h = max(2, round(v / top * 170))
         x = 38 + i * 90
         sw = "1.2" if i >= 2 else "1"
-        out.append(f'<rect x="{x}" y="{144 - h}" width="52" height="{h}" rx="5" fill="#2E3E73" '
+        out.append(f'<rect x="{x}" y="{190 - h}" width="52" height="{h}" rx="5" fill="#2E3E73" '
                    f'stroke="{strokes[i]}" stroke-width="{sw}"><title>{fmt_num(round(v, 1))} h</title></rect>')
     for i, label in enumerate(labels):
-        out.append(f'<text x="{64 + i * 90}" y="166" text-anchor="middle" font-family="Arimo, sans-serif" '
-                   f'font-size="10" fill="#ADBAFF">{esc(label)}</text>')
+        out.append(f'<text x="{64 + i * 90}" y="216" text-anchor="middle" font-family="Arimo, sans-serif" '
+                   f'font-size="14" fill="#ADBAFF">{esc(label)}</text>')
     return "\n                  ".join(out)
 
 
@@ -155,7 +163,7 @@ def training_bars(history: list, weeks: list[str], today: dt.date) -> str:
 class Page:
     SPARKS = {
         "artifact-publisher": ("history", "Artifacts published, cumulative, last 14 weeks"),
-        "homelab": ("commits_weekly", "Commits to the homelab per week, last 14 weeks"),
+        "homelab": ("plex_hours_weekly", "Plex watch hours per completed week"),
         "training": ("history", "Training hours per week, last 14 weeks"),
         "second-brain": ("history", "Wiki pages, last 14 weeks"),
         "kymono": ("history", "Wardrobe items tracked, last 14 weeks"),
@@ -166,6 +174,8 @@ class Page:
         self.p = stats.get("projects", {})
         self.meta = {m["id"]: m for m in meta["projects"]}
         self.today = dt.date.fromisoformat(stats["generated_at"][:10])
+        mood = stats.get("mood")
+        self.mood = mood if isinstance(mood, str) and mood in PET_LINES else "normal"
 
     def proj(self, pid: str) -> dict:
         return self.p.get(pid) or {}
@@ -227,13 +237,21 @@ class Page:
         weeks = self.stats.get("weeks") or []
         return bool(weeks) and weeks[-1] != self.stats["generated_at"][:10]
 
+    def plex_weeks(self) -> list:
+        values = self.proj("homelab").get("plex_hours_weekly") or []
+        return values[:-1] if values and values[-1] is None else values
+
     def spark(self, pid):
         key, label = self.SPARKS[pid]
         values = self.proj(pid).get(key) or []
+        if pid == "homelab":
+            values = self.plex_weeks()
+            if not any(value is not None for value in values):
+                return '<div class="telemetry-spark"><span class="telemetry-live">Plex history unavailable</span></div>'
         if pid == "training" and self.week_in_progress():
             values = values[:-1]  # a half-finished week reads like a drop
         color = STATUS[self.status(pid)]["color"]
-        return (f'<div class="telemetry-spark" aria-label="{esc(label)}" title="{esc(label)}">\n              '
+        return (f'<div class="telemetry-spark" role="img" aria-label="{esc(label)}" title="{esc(label)}">\n              '
                 f'{spark_svg(values, color, pid)}\n            </div>')
 
     def meta_block(self, pid):
@@ -298,19 +316,25 @@ class Page:
         t = m.get("thumb")
         if t and t["kind"] == "wide":
             return (f'<div class="ov-thumb"><img class="ov-wide" src="{esc(t["src"])}" alt="{esc(t["alt"])}" '
-                    'loading="lazy" width="1200" height="712"></div>')
+                    f'loading="lazy" width="{esc(t.get("width", 1200))}" height="{esc(t.get("height", 712))}"></div>')
         if t and t["kind"] == "phones":
             imgs = "".join(f'<img class="ov-phone" src="{esc(s)}" alt="" loading="lazy" width="360" height="783">'
                            for s in t["src"])
             return f'<div class="ov-thumb" role="img" aria-label="{esc(t["alt"])}">{imgs}</div>'
         series, label = None, ""
-        if any(p.get("commits_weekly") or []):
+        if pid == "homelab":
+            series, label = self.plex_weeks(), self.SPARKS[pid][1]
+            if not any(value is not None for value in series):
+                return '<div class="ov-thumb ov-thumb-empty">Plex history unavailable</div>'
+        elif any(p.get("commits_weekly") or []):
             series, label = p["commits_weekly"], "Commits per week, last 14 weeks"
         elif any(v for v in (p.get("history") or []) if v):
             series, label = p["history"], self.SPARKS.get(pid, ("", "Last 14 weeks"))[1]
         if series:
+            bars = mini_bars(series, width=280, height=96, gap=6, color="#2E3E73",
+                             last_color=STATUS[self.status(pid)]["color"], skip_missing=pid == "homelab")
             return (f'<div class="ov-thumb" role="img" aria-label="{esc(label)}">'
-                    f'{mini_bars(series, width=280, height=96, gap=6, color="#2E3E73", last_color=STATUS[self.status(pid)]["color"])}</div>')
+                    f'{bars}</div>')
         if m.get("driver") == "finished":
             text = "Finished"
         elif "commits_weekly" in p:
@@ -337,24 +361,17 @@ class Page:
                 return self.footer(arg)
             if kind == "apps-tile":
                 return esc(f"{fmt_num(p('homelab').get('apps'))} apps in Git")
-            if kind == "commits-note":
-                a = p("homelab").get("argo") or {}
-                extra = f" · {a['healthy']}/{a['total']} healthy" if a.get("total") else ""
-                return esc("last 8 weeks" + extra)
-            if kind == "commit-bars":
-                return mini_bars((p("homelab").get("commits_weekly") or [0] * 8)[-8:])
+            if kind == "plex-bars":
+                values = self.plex_weeks()[-8:]
+                if not any(value is not None for value in values):
+                    return '<div class="homelab-sub">History unavailable</div>'
+                return ('<div role="img" aria-label="Plex watch hours per week, last 8 completed weeks">'
+                        f'{mini_bars(values, height=40, skip_missing=True)}</div>')
             if kind == "training-bars":
                 hist, wk = p("training").get("history") or [0] * 4, weeks or [""] * 4
                 if self.week_in_progress():
                     hist, wk = hist[:-1], wk[:-1]
                 return training_bars(hist, wk, self.today)
-            if kind == "brain-search":
-                return esc(f"Search {fmt_num(p('second-brain').get('value'))} wiki pages…")
-            if kind == "brain-line":
-                b = p("second-brain")
-                added = b.get("added_30d")
-                tail = f" · +{added} in 30 days" if added is not None else ""
-                return esc(f"{fmt_num(b.get('value'))} wiki pages{tail}")
             if kind == "overview":
                 return self.overview_cards()
             if kind == "overview-note":
@@ -363,8 +380,12 @@ class Page:
             if kind == "footer-note":
                 return esc(f"numbers from my homelab, updated daily · last run {fmt_day(self.stats['generated_at'], self.today)}")
             if kind == "mood":
-                mood = self.stats.get("mood", "normal")
-                return mood if mood in ("normal", "energetic", "sleepy", "worried") else "normal"
+                return self.mood
+            if kind == "pet-image":
+                return (f'<img class="pet-img" src="images/pet-{self.mood}.webp" width="320" height="320" '
+                        f'alt="Simon’s mascot in its {self.mood} mood">')
+            if kind == "pet-speech":
+                return esc(PET_LINES[self.mood])
             raise ValueError(f"unknown marker {kind}")
 
         out = MARKER.sub(sub, template)
