@@ -381,6 +381,9 @@ class Page:
                 return esc(f"numbers from my homelab, updated daily · last run {fmt_day(self.stats['generated_at'], self.today)}")
             if kind == "mood":
                 return self.mood
+            if kind == "pet-image":
+                return (f'<img class="pet-img" src="images/pet-{self.mood}.webp" width="320" height="320" '
+                        f'alt="Simon’s mascot in its {self.mood} mood">')
             if kind == "pet-speech":
                 return esc(PET_LINES[self.mood])
             raise ValueError(f"unknown marker {kind}")

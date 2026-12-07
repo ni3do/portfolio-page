@@ -67,6 +67,12 @@ class Render(unittest.TestCase):
         stats["mood"] = "<script>"
         self.assertIn('<body data-mood="normal">', page(stats))
 
+    def test_unrendered_template_has_a_working_mascot_image(self):
+        image = re.search(r'<img\s+class="pet-img"[^>]+>', TEMPLATE)
+        self.assertIsNotNone(image)
+        self.assertIn('src="images/pet-normal.webp"', image.group())
+        self.assertNotIn("<!--", image.group())
+
     def test_homelab_uses_plex_hours_for_its_charts(self):
         stats = copy.deepcopy(STATS)
         stats["projects"]["homelab"]["plex_hours_weekly"] = [5.0, 0.0, 9.5, None]
