@@ -27,10 +27,13 @@ class Render(unittest.TestCase):
         self.assertNotIn("<!--@", out)
         self.assertNotIn("<!--/@", out)
 
-    def test_every_project_in_overview(self):
+    def test_overview_lists_every_project_that_is_not_selected(self):
         out = page()
-        for m in META["projects"]:
-            self.assertIn(f'id="ov-{m["id"]}"', out)
+        selected = re.findall(r'<article[^>]* id="([^"]+)"', out)
+        overview = re.findall(r'id="ov-([^"]+)"', out)
+        self.assertTrue(selected)
+        self.assertCountEqual(selected + overview, [m["id"] for m in META["projects"]])
+        self.assertIn(f"{len(overview)} more projects", out)
 
     def test_numbers_come_from_stats(self):
         stats = copy.deepcopy(STATS)
@@ -79,7 +82,7 @@ class Render(unittest.TestCase):
         stats["projects"]["homelab"]["plex_hours_weekly"] = [5.0, 0.0, 9.5, None]
         out = page(stats)
         featured = out.split('id="homelab"', 1)[1].split("</article>", 1)[0]
-        overview = out.split('id="ov-homelab"', 1)[1].split('id="ov-', 1)[0]
+        overview = render.Page(stats, META).overview_card("homelab")
         self.assertIn("Plex watch hours per completed week", featured)
         self.assertIn("Plex watch hours per completed week", overview)
         self.assertNotIn("Commits per week", featured + overview)
@@ -91,7 +94,7 @@ class Render(unittest.TestCase):
 
     def test_text_is_escaped(self):
         meta = copy.deepcopy(META)
-        meta["projects"][0]["desc"] = "<b>x</b>"
+        next(m for m in meta["projects"] if m["id"] == "kymise")["desc"] = "<b>x</b>"
         out = render.Page(STATS, meta).render(TEMPLATE)
         self.assertIn("&lt;b&gt;x&lt;/b&gt;", out)
 

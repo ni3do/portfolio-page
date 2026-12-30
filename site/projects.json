@@ -55,25 +55,10 @@
       "driver": "commits to the agents repo"
     },
     {
-      "id": "k-lab", "name": "k-lab", "tag": "Monorepo",
-      "desc": "The monorepo where everything runs: the homelab, Kymono, Kymise, an agent marketplace and the Hermes deployment.",
-      "driver": "commits to k-lab"
-    },
-    {
-      "id": "home-assistant", "name": "Home Assistant", "tag": "Smart home",
-      "desc": "My Home Assistant configuration, kept in Git.",
-      "driver": "commits to the configuration repo"
-    },
-    {
       "id": "dotfiles", "name": "dotfiles", "tag": "Tooling",
       "desc": "My shell and editor setup, with a headless profile for servers.",
       "href": "https://github.com/ni3do/dotfiles",
       "driver": "commits to the dotfiles repo"
-    },
-    {
-      "id": "swiss-alps-100", "name": "Swiss Alps 100 archive", "tag": "Training",
-      "desc": "Read-only archive of my Swiss Alps 100K: the race plan and the finish.",
-      "driver": "commits to the archive repo"
     },
     {
       "id": "ralph-loop", "name": "Ralph Loop", "tag": "Agent tooling",
@@ -86,11 +71,6 @@
       "desc": "A pi coding agent on my server, reachable from Discord, Slack or an HTTP API. Runs in Docker.",
       "href": "https://github.com/ni3do/pi-remote-agent",
       "driver": "commits to the pi-remote-agent repo"
-    },
-    {
-      "id": "eth", "name": "ETH Zürich", "tag": "Studies",
-      "desc": "Projects from my computer science studies: distributed hypergraph neural networks, road segmentation, probabilistic AI and more.",
-      "driver": "finished"
     }
   ]
 }

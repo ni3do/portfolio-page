@@ -47,6 +47,7 @@ PET_LINES = {
     "worried": "Something in the homelab needs a look.",
 }
 DASH = "–"
+SELECTED = re.compile(r'<article class="project-card" id="([\w-]+)"')
 MARKER = re.compile(r"<!--@([\w-]+)(?: ([\w-]+))?-->(.*?)<!--/@-->", re.S)
 
 
@@ -200,9 +201,7 @@ class Page:
             a = p["argo"]
             driver = f"use: {a['healthy']} of {a['total']} Argo CD apps healthy"
         text = st["rule"]
-        if driver == "finished":
-            text += " Finished."
-        elif driver:
+        if driver:
             text += f" Driven by {driver}"
             day = fmt_day(p.get("last_activity"), self.today)
             text += f"; last on {day}." if day and driver.startswith("commits") else "."
@@ -270,10 +269,10 @@ class Page:
                 f'<span class="footer-status">{st["label"]}</span>\n              '
                 f'<span class="footer-oneliner">{esc(st["oneliner"])}</span>\n            </span>')
 
-    def overview_cards(self) -> str:
+    def overview_cards(self, listed: list[str]) -> str:
         rank = {s: i for i, s in enumerate(STATUS_ORDER)}
-        order = {pid: i for i, pid in enumerate(self.meta)}
-        ids = sorted(self.meta, key=lambda pid: (rank[self.status(pid)],
+        order = {pid: i for i, pid in enumerate(listed)}
+        ids = sorted(listed, key=lambda pid: (rank[self.status(pid)],
                                   -(dt.date.fromisoformat(self.proj(pid)["last_activity"]).toordinal()
                                     if self.proj(pid).get("last_activity") else 0),
                                   order[pid]))
@@ -290,7 +289,7 @@ class Page:
             except KeyError:
                 metric = ""
         when = fmt_day(p.get("last_activity"), self.today)
-        when_text = f"changed {when}" if when else ("finished" if m.get("driver") == "finished" else "in use")
+        when_text = f"changed {when}" if when else "in use"
         bits = [f'<span class="status-badge badge-{self.status(pid)}" title="{esc(self.tooltip(pid))}" '
                 f'tabindex="0">{st["label"]}</span>', f'<span>{esc(when_text)}</span>']
         if metric:
@@ -337,16 +336,13 @@ class Page:
                              labels=self.chart_weeks(len(series)), unit=" h" if pid == "homelab" else "")
             return (f'<div class="ov-thumb" role="img" aria-label="{esc(label)}">'
                     f'{bars}</div>')
-        if m.get("driver") == "finished":
-            text = "Finished"
-        elif "commits_weekly" in p:
-            text = "Quiet for 14 weeks"
-        else:
-            text = "No chart yet"
+        text = "Quiet for 14 weeks" if "commits_weekly" in p else "No chart yet"
         return f'<div class="ov-thumb ov-thumb-empty">{text}</div>'
 
     def render(self, template: str) -> str:
         p = self.proj
+        selected = set(SELECTED.findall(template))
+        listed = [pid for pid in self.meta if pid not in selected]
 
         def sub(match):
             kind, arg, old = match.group(1), match.group(2), match.group(3)
@@ -372,9 +368,9 @@ class Page:
                 return ('<div role="img" aria-label="Plex watch hours per week, last 8 completed weeks">'
                         f'{bars}</div>')
             if kind == "overview":
-                return self.overview_cards()
+                return self.overview_cards(listed)
             if kind == "overview-note":
-                return esc(f"{len(self.meta)} projects, newest activity first. "
+                return esc(f"{len(listed)} more projects, newest activity first. "
                            f"Statuses as of {fmt_day(self.stats['generated_at'], self.today)}.")
             if kind == "footer-note":
                 return esc(f"numbers from my homelab, updated daily · last run {fmt_day(self.stats['generated_at'], self.today)}")

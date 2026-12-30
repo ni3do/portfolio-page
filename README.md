@@ -22,6 +22,7 @@ Jarvis CronJob (daily, k-lab: apps/kyburz-home)
   its own with the last values.
 - `site/projects.json` has the facts that don't change daily: names, tags,
   descriptions, links and screenshots for the **All projects** overview.
+  Projects with a selected card in the template are left out of the overview.
 - `data/stats.json` is a real snapshot. It seeds the collector's history and
   is what you preview locally.
 - `site/images/` holds the mascot moods and app screenshots. The Second Brain
