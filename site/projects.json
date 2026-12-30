@@ -1,76 +1,61 @@
 {
-  "_comment": "Overview metadata. Numbers and statuses come from stats.json; only facts that do not change daily live here.",
+  "_comment": "Facts that do not change daily. Numbers and statuses come from stats.json. A project with a marker in template.html needs numbers and a chart; the others are listed under More projects.",
   "projects": [
     {
-      "id": "artifact-publisher", "name": "Artifact Publisher", "tag": "Agent tooling",
+      "id": "artifact-publisher", "name": "Artifact Publisher",
       "desc": "Turns the HTML an agent finished into a share link anyone can open.",
       "href": "https://artifactpublisher.com",
-      "thumb": {"kind": "wide", "src": "images/ap-home.webp", "alt": "Artifact Publisher landing page"},
-      "metric": "{value} artifacts published",
-      "driver": "commits to the artifact-publisher repo"
+      "numbers": [{"label": "Artifacts published", "key": "value"}],
+      "chart": {"key": "history", "label": "Published in total"}
     },
     {
-      "id": "homelab", "name": "Homelab “Jarvis”", "tag": "k3s · Argo CD",
+      "id": "homelab", "name": "Homelab “Jarvis”",
       "desc": "Single-node k3s cluster, deployed with Argo CD; Plex included.",
-      "metric": "{apps} apps in Git",
-      "driver": "use: the apps it runs"
+      "numbers": [{"label": "Self-hosted apps", "key": "apps"}, {"label": "Plex, last 30 days", "key": "plex_hours_30d", "unit": " h"}],
+      "chart": {"key": "plex_hours_weekly", "label": "Plex hours per week", "unit": " h"}
     },
     {
-      "id": "training", "name": "Training system", "tag": "Data · ML",
-      "desc": "Dashboards and tools that make sense of what my watches record.",
-      "metric": "{hours_30d} h in 30 days",
-      "driver": "use: training logged in the last 30 days"
+      "id": "training", "name": "Training system",
+      "desc": "Dashboards and tools that make sense of what my watches record."
     },
     {
-      "id": "second-brain", "name": "Second brain", "tag": "Obsidian · LLM",
+      "id": "second-brain", "name": "Second brain",
       "desc": "An LLM-maintained wiki in Obsidian that agents ingest, query and lint.",
-      "thumb": {"kind": "wide", "src": "images/second-brain-graph.webp", "alt": "Obsidian Graph View of my second brain", "width": 1020, "height": 630},
-      "metric": "{value} wiki pages",
-      "driver": "use: pages added in the last 30 days"
+      "numbers": [{"label": "Wiki pages", "key": "value"}, {"label": "Last 30 days", "key": "added_30d", "prefix": "+"}],
+      "chart": {"key": "history", "label": "Wiki pages by week"}
     },
     {
-      "id": "kymono", "name": "Kymono", "tag": "iPhone app",
+      "id": "kymono", "name": "Kymono",
       "desc": "My companion app: voice notes, reading and a digital wardrobe, all feeding my second brain.",
-      "thumb": {"kind": "phones", "src": ["images/kymono-captures.webp", "images/kymono-wardrobe.webp", "images/kymono-clothes.webp"], "alt": "Kymono screens"},
-      "metric": "{value} wardrobe items",
-      "driver": "commits to Kymono in k-lab"
+      "numbers": [{"label": "Wardrobe items", "key": "value"}, {"label": "Voice notes", "key": "voice_notes"}],
+      "chart": {"key": "history", "label": "Wardrobe items by week"}
     },
     {
-      "id": "kymise", "name": "Kymise", "tag": "iPhone app",
-      "desc": "Pantry app for the iPhone: import receipts, scan shelves and keep track of what is at home.",
-      "thumb": {"kind": "phones", "src": ["images/kymise-stock.webp"], "alt": "Kymise stock list"},
-      "driver": "commits to Kymise in k-lab"
+      "id": "kymise", "name": "Kymise",
+      "desc": "Pantry app for the iPhone: import receipts, scan shelves and keep track of what is at home."
     },
     {
-      "id": "kyburz-table", "name": "The Kyburz Table", "tag": "Web app",
-      "desc": "My recipe site. Astro with server rendering, SQLite for ratings and comments, and a Claude Code sidecar that imports recipes.",
-      "thumb": {"kind": "wide", "src": "images/table-grid.webp", "alt": "Recipe grid of The Kyburz Table"},
-      "metric": "{value} recipes",
-      "driver": "use: the site is live"
+      "id": "kyburz-table", "name": "The Kyburz Table",
+      "desc": "My recipe site. Astro with server rendering, SQLite for ratings and comments, and a Claude Code sidecar that imports recipes."
     },
     {
-      "id": "agents", "name": "Agent system", "tag": "Agents",
-      "desc": "Agents with shared skills, memory, routines and MCP connectors, in open formats so the same setup runs in OpenClaw and Hermes.",
-      "metric": "{value} agents · {skills} skills",
-      "driver": "commits to the agents repo"
+      "id": "agents", "name": "Agent system",
+      "desc": "Agents with shared skills, memory, routines and MCP connectors, in open formats so the same setup runs in OpenClaw and Hermes."
     },
     {
-      "id": "dotfiles", "name": "dotfiles", "tag": "Tooling",
+      "id": "dotfiles", "name": "dotfiles",
       "desc": "My shell and editor setup, with a headless profile for servers.",
-      "href": "https://github.com/ni3do/dotfiles",
-      "driver": "commits to the dotfiles repo"
+      "href": "https://github.com/ni3do/dotfiles"
     },
     {
-      "id": "ralph-loop", "name": "Ralph Loop", "tag": "Agent tooling",
+      "id": "ralph-loop", "name": "Ralph Loop",
       "desc": "Plan and build loops with Claude Code, held in check by ruff, mypy and pytest.",
-      "href": "https://github.com/ni3do/ralph-loop",
-      "driver": "commits to the ralph-loop repo"
+      "href": "https://github.com/ni3do/ralph-loop"
     },
     {
-      "id": "pi-remote-agent", "name": "pi-remote-agent", "tag": "Agent tooling",
+      "id": "pi-remote-agent", "name": "pi-remote-agent",
       "desc": "A pi coding agent on my server, reachable from Discord, Slack or an HTTP API. Runs in Docker.",
-      "href": "https://github.com/ni3do/pi-remote-agent",
-      "driver": "commits to the pi-remote-agent repo"
+      "href": "https://github.com/ni3do/pi-remote-agent"
     }
   ]
 }

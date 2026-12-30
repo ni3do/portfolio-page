@@ -16,18 +16,26 @@ Jarvis CronJob (daily, k-lab: apps/kyburz-home)
   kyburz-home volume ── nginx ── kyburz.dev
 ```
 
-- `site/template.html` is the approved design. Markers like
-  `<!--@primary homelab-->31<!--/@-->` show where `render.py` puts numbers,
-  sparklines, statuses and the overview cards. The template opens fine on
-  its own with the last values.
-- `site/projects.json` has the facts that don't change daily: names, tags,
-  descriptions, links and screenshots for the **All projects** overview.
-  Projects with a selected card in the template are left out of the overview.
+- `site/template.html` has the page, its layout and the pictures. Markers like
+  `<!--@project homelab-->` show where `render.py` fills in numbers.
+- `site/theme.css` is the K Lab design system, copied as it is from
+  `design/dist/theme.css` in `ni3do/k-lab`. Never edit the copy. The page has
+  no colours or fonts of its own.
+- `site/projects.json` has the facts that don't change daily: names,
+  descriptions, links, and which numbers a selected project shows. A project
+  without a marker in the template is listed under **More projects**.
 - `data/stats.json` is a real snapshot. It seeds the collector's history and
   is what you preview locally.
-- `site/images/` holds the mascot moods and app screenshots. The Second Brain
-  image is a screenshot of Obsidian Graph View with note labels hidden.
-  The other app screenshots use fictional data.
+- `site/images/` holds the mascot moods and screenshots. Those that end in
+  `-light` and `-dark` follow the visitor's device.
+
+## Taking the screenshots again
+
+- **Second brain:** open a copy of the vault in Obsidian, show the graph with
+  the filter `path:wiki/` and the text fade at its maximum, so no label is
+  readable. Take one picture in each colour scheme, on the theme's `--surface`.
+- **Kymono:** `products/kymono/apps/apple/scripts/preview-ui.sh` in k-lab runs
+  the app with fictional data. Set `KYMONO_PREVIEW_APPEARANCE` to Light or Dark.
 
 ## Statuses
 
@@ -36,7 +44,7 @@ Jarvis CronJob (daily, k-lab: apps/kyburz-home)
 | Shipping | commits in the last 14 days |
 | Running | in use, or changed within 90 days |
 | Hibernating | no changes for 90 to 180 days |
-| Archived | finished, or no changes for more than 180 days |
+| Archived | no changes for more than 180 days |
 
 Projects driven by use (homelab, training, second brain, recipes) never show
 Shipping. The pet's mood: worried when a source or an Argo CD app is
@@ -47,7 +55,7 @@ sleepy after a quiet one.
 
 Training is published as hours per week and per sport only: no dates, routes
 or single activities. The homelab is published as counts only: no hostnames,
-addresses or app inventory beyond the tiles in the design. No work data.
+addresses or app inventory beyond the list on the page. No work data.
 
 ## Preview and test
 
