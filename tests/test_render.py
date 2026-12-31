@@ -94,7 +94,7 @@ class Render(unittest.TestCase):
             out = (dist / "index.html").read_text()
             used = set(re.findall(r'(?:src|srcset)="([^"]+)"|href="([\w./-]+\.\w+)"', out))
             for path in (a or b for a, b in used):
-                if path == "https://stats.kyburz.dev/script.js":  # the visit counter, our only outside file
+                if path.startswith("https://stats.kyburz.dev/"):  # the visit counter, our only outside files
                     continue
                 self.assertTrue((dist / path).exists(), path)
             self.assertNotIn("sources", json.loads((dist / "stats.json").read_text()))

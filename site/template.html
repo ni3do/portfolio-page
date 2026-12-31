@@ -71,7 +71,8 @@ figure+.link{display:inline-flex;align-items:center;min-height:var(--size-target
 .apps small{font-size:var(--text-xs)}
 footer{border-top:1px solid var(--line);font-size:var(--text-sm)}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 var(--space-6);padding-block:var(--space-4)}
-footer a{display:flex;align-items:center;min-height:var(--size-target)}
+footer a,footer button:not([hidden]){display:flex;align-items:center;min-height:var(--size-target)}
+footer button{padding:0;border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
 @media(max-width:52rem){.wrap{padding-inline:var(--space-4)}
 .hero,.feature{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
 .pet{order:-1}
@@ -85,7 +86,8 @@ footer a{display:flex;align-items:center;min-height:var(--size-target)}
   </style>
   <!-- Visit counts with our own Umami: no cookies. Opening /#ignore-me once leaves that browser out. -->
   <script>if (location.hash === '#ignore-me') localStorage.setItem('umami.disabled', '1')</script>
-  <script defer src="https://stats.kyburz.dev/script.js" data-website-id="b10c0000-0000-4000-8000-000000000002" data-domains="kyburz.dev" data-performance="true"></script>
+  <script defer src="https://stats.kyburz.dev/script.js" data-website-id="b10c0000-0000-4000-8000-000000000002" data-domains="kyburz.dev" data-performance="true" data-errors="true"></script>
+  <script defer src="https://stats.kyburz.dev/extras.js"></script>
 </head>
 <body>
   <header class="top">
@@ -178,6 +180,7 @@ footer a{display:flex;align-items:center;min-height:var(--size-target)}
   <footer>
     <div class="wrap">
       <span class="muted">Last update <!--@updated--></span>
+      <button type="button" data-visit-stats hidden>Visit statistics</button>
       <a href="mailto:simon@kyburz.dev">simon@kyburz.dev</a>
     </div>
   </footer>
