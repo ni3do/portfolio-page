@@ -57,6 +57,8 @@ Training is published as hours per week and per sport only: no dates, routes
 or single activities. The homelab is published as counts only: no hostnames,
 addresses or app inventory beyond the list on the page. No work data.
 
+Visits are counted with our own Umami (`apps/umami` in k-lab), without cookies.
+
 ## Preview and test
 
 ```
