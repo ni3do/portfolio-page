@@ -58,6 +58,7 @@ or single activities. The homelab is published as counts only: no hostnames,
 addresses or app inventory beyond the list on the page. No work data.
 
 Visits are counted with our own Umami (`apps/umami` in k-lab), without cookies.
+"Visit statistics" in the footer shows what is recorded and lets visitors opt out.
 
 ## Preview and test
 
